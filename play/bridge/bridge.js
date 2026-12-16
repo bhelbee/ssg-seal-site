@@ -3,7 +3,7 @@
   'use strict';
 
   var BANK = window.BRIDGES;
-  var KEY = 'ssgseal.bridge.v1';
+  var KEY = 'ssgseale.bridge.v1';
 
   // Today's date in US Eastern time, so everyone gets the same puzzle at the same time.
   function todayEastern() {

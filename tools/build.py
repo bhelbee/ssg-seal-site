@@ -13,7 +13,7 @@ def page(path, title, desc, body, current=None, extra_head=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="/assets/ssg-seal-badge.png">
+<meta property="og:image" content="/assets/ssg-seale-badge.png">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 {FONTS}
@@ -23,7 +23,7 @@ def page(path, title, desc, body, current=None, extra_head=''):
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/ssg-seal-plain.svg" alt="" width="40" height="40">SSG Seal</a>
+    <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
     <nav class="site-nav" aria-label="Main">{navhtml}</nav>
   </div>
 </header>
@@ -39,15 +39,15 @@ def page(path, title, desc, body, current=None, extra_head=''):
     open(full, 'w').write(html)
 
 # ---------- Home ----------
-page('index.html', 'SSG Seal | Board prep, cyber training and daily puzzles',
+page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
  'Board prep and cyber training resource lists, plus a quick daily puzzle. Run by Shelby.', '''
 <section class="wrap hero">
   <figure>
-    <img src="/assets/ssg-seal-badge.svg" alt="SSG Seal, the site mascot: a proud seal in profile wearing a beret with staff sergeant rank" width="300" height="300">
-    <figcaption>SSG Seal, site mascot</figcaption>
+    <img src="/assets/ssg-seale-badge.svg" alt="SSG Seale, the site mascot: a proud seal in profile wearing a beret with staff sergeant rank" width="300" height="300">
+    <figcaption>SSG Seale, site mascot</figcaption>
   </figure>
   <div class="hero-copy">
-    <p class="eyebrow">SSG Seal reporting</p>
+    <p class="eyebrow">SSG Seale reporting</p>
     <h1>Board prep, cyber training and a daily puzzle, all in one place.</h1>
     <p class="lede">This is Shelby's site. If you asked for help studying or getting into cyber, the list you need is below. Save the link, share it, and come back each morning for a quick puzzle.</p>
     <ol class="steps">
@@ -120,7 +120,7 @@ page('index.html', 'SSG Seal | Board prep, cyber training and daily puzzles',
 ''')
 
 # ---------- Board ----------
-page('board/index.html', 'Board prep | SSG Seal',
+page('board/index.html', 'Board prep | SSG Seale',
  'Board study topics linked to the official Army publications, plus a board-day checklist.', '''
 <main class="wrap" style="gap: 40px">
   <div class="page-head">
@@ -168,7 +168,7 @@ page('board/index.html', 'Board prep | SSG Seal',
 ''', current='/board/')
 
 # ---------- Cyber ----------
-page('cyber/index.html', 'Getting into cyber | SSG Seal',
+page('cyber/index.html', 'Getting into cyber | SSG Seale',
  'Where to start in cyber, sorted by level: TryHackMe, OverTheWire, picoCTF, Hack The Box and certification paths.', '''
 <main class="wrap" style="gap: 40px">
   <div class="page-head">
@@ -210,10 +210,10 @@ page('cyber/index.html', 'Getting into cyber | SSG Seal',
 ''', current='/cyber/')
 
 # ---------- About ----------
-page('about/index.html', 'About | SSG Seal', 'About this site and how to suggest a resource.', '''
+page('about/index.html', 'About | SSG Seale', 'About this site and how to suggest a resource.', '''
 <main class="wrap" style="gap: 32px; max-width: 760px; padding-top: 24px">
   <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
-    <img src="/assets/ssg-seal-badge.svg" alt="SSG Seal badge" width="140" height="140">
+    <img src="/assets/ssg-seale-badge.svg" alt="SSG Seale badge" width="140" height="140">
     <div style="flex: 1 1 300px"><p class="eyebrow">About</p><h1 style="font-size: 40px">Why this site exists</h1></div>
   </div>
   <p style="font-size: 18px">I'm Shelby. Soldiers often ask me where to start studying for a board or how to break into cyber. This site keeps the answers in one place, with short links I can hand out. The daily puzzles are just for fun.</p>
@@ -226,7 +226,7 @@ page('about/index.html', 'About | SSG Seal', 'About this site and how to suggest
 ''', current='/about/')
 
 # ---------- Bridge ----------
-page('play/bridge/index.html', 'Bridge | Daily word puzzle | SSG Seal',
+page('play/bridge/index.html', 'Bridge | Daily word puzzle | SSG Seale',
  'Find the one word that links two others. Five new bridges every day.', '''
 <main class="bridge-wrap">
   <div class="bridge-top">

@@ -1,6 +1,6 @@
-# SSG Seal site
+# SSG Seale site
 
-Shelby's personal site: shareable resource lists (board prep, cyber), daily puzzles, and SSG Seal the mascot.
+Shelby's personal site: shareable resource lists (board prep, cyber), daily puzzles, and SSG Seale the mascot.
 
 Plain HTML, CSS and JavaScript. No build step, no database, no logins.
 
@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step, no database, no logins.
 
 | Path | What it is |
 | --- | --- |
-| `/` | Home: SSG Seal, what the site is, links to everything |
+| `/` | Home: SSG Seale, what the site is, links to everything |
 | `/board/` | Board prep resource list (printable, has a QR code) |
 | `/cyber/` | Getting into cyber resource list (printable, has a QR code) |
 | `/about/` | About the site |
