@@ -373,6 +373,7 @@ page('play/bridge/index.html', 'Bridge | Daily word puzzle | SSG Seale',
   </details>
 </main>
 <script src="/play/bridge/bridges.js"></script>
+<script src="/play/bridge/schedule.js"></script>
 <script src="/play/bridge/bridge.js"></script>
 ''', current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css">')
 page('play/hotseat/index.html', 'Hot Seat | Daily board questions | SSG Seale',
