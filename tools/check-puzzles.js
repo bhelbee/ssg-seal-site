@@ -79,14 +79,47 @@ function checkBridge() {
   if (ahead < 7) warn(`Bridge: only ${ahead} days queued ahead`);
 }
 
+// Retired terms. A row that uses one is an error, unless it says the term was replaced/retired.
+const RETIRED = [
+  [/\b(ERB|SRB)\b|Enlisted Record Brief|Soldier Record Brief/i, 'ERB/SRB; use STP (Soldier Talent Profile)'],
+  [/\bACFT\b|Army Combat Fitness Test/i, 'ACFT; the AFT (Army Fitness Test) replaced it June 1, 2025'],
+  [/\bAPFT\b|Army Physical Fitness Test/i, 'APFT; use AFT (Army Fitness Test)'],
+  [/Army Career Tracker|\bACT\b/, 'Army Career Tracker (ACT), which is retired'],
+  [/\bDTMS\b|Digital Training Management System/i, 'DTMS; ATIS Training replaced it'],
+];
+const HISTORY_OK = /replac|retired|former|no longer|instead of|superseded/i;
+function checkTerms(where, text) {
+  for (const [re, msg] of RETIRED) {
+    if (!re.test(text)) continue;
+    if (HISTORY_OK.test(text)) warn(`${where}: mentions ${msg.split(';')[0]} (allowed as history; double-check)`);
+    else err(`${where}: says ${msg}`);
+  }
+}
+
+// ---------- Board flashcards ----------
+function checkBoardCards() {
+  const win = load('board/cards.js');
+  if (!win) return console.log('Board cards: not found, skipped');
+  const cards = win.BOARD_CARDS || [];
+  const topics = new Set((win.BOARD_TOPICS || []).map((t) => t.id));
+  cards.forEach((c, i) => {
+    const where = `Board card ${i + 1}`;
+    if (!c || !c.q || !c.a) return err(`${where}: needs q and a`);
+    if (!c.pub) err(`${where}: missing pub (source publication)`);
+    if (topics.size && !topics.has(c.t)) err(`${where}: unknown topic ${c.t}`);
+    checkTerms(where, JSON.stringify(c));
+  });
+  console.log(`Board cards: ${cards.length} cards checked`);
+}
+
 // ---------- Hot Seat ----------
 function checkHotSeat() {
   const bankWin = load('play/hotseat/questions.js');
   if (!bankWin) return console.log('Hot Seat: not built yet, skipped');
   const bank = bankWin.HOTSEAT_BANK || [];
   const sched = (load('play/hotseat/schedule.js') || {}).HOTSEAT_SCHEDULE || {};
+  const boardTopics = new Set(((load('board/cards.js') || {}).BOARD_TOPICS || []).map((t) => t.id));
   const ids = new Map();
-  const banned = /\b(ERB|SRB|Enlisted Record Brief|Soldier Record Brief)\b/i;
   const questionsSeen = new Set();
   for (const q of bank) {
     const where = `Hot Seat ${q && q.id}`;
@@ -102,8 +135,9 @@ function checkHotSeat() {
     }
     if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4)) err(`${where}: answer must be 0-3`);
     if (!q.pub) err(`${where}: missing pub (source regulation)`);
+    if (boardTopics.size && !boardTopics.has(q.t)) err(`${where}: unknown topic ${q.t} (use an id from BOARD_TOPICS in board/cards.js)`);
     const blob = JSON.stringify(q);
-    if (banned.test(blob)) err(`${where}: says ERB/SRB; use STP (Soldier Talent Profile)`);
+    checkTerms(where, blob);
     const links = blob.match(/https?:\/\/[^"\s]+/g) || [];
     for (const l of links) if (!/^https:\/\/(www\.)?armypubs\.army\.mil\//.test(l)) warn(`${where}: link not on armypubs.army.mil: ${l}`);
   }
@@ -162,7 +196,7 @@ function checkDecoded() {
   if (ahead < 7) warn(`Decoded: only ${ahead} days queued ahead`);
 }
 
-for (const fn of [checkBridge, checkHotSeat, checkDecoded]) {
+for (const fn of [checkBridge, checkHotSeat, checkDecoded, checkBoardCards]) {
   try { fn(); } catch (e) { err(`${fn.name}: could not read files: ${e.message}`); }
 }
 for (const w of warnings) console.log('WARN  ' + w);
