@@ -212,6 +212,7 @@
     });
   }
   document.querySelectorAll('.mode-tabs [data-tab]').forEach(function (a) {
+    if (['cards', 'quiz', 'library'].indexOf(a.getAttribute('data-tab')) < 0) return; // real page links (Creeds)
     a.addEventListener('click', function (e) {
       e.preventDefault();
       history.replaceState(null, '', '#' + a.getAttribute('data-tab'));
