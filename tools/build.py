@@ -2,7 +2,7 @@ import os, sys
 ROOT = sys.argv[1]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">'
 def page(path, title, desc, body, current=None, extra_head=''):
-    nav = [('/board/','Board prep'),('/cyber/','Cyber'),('/#play','Daily puzzles'),('/about/','Contact')]
+    nav = [('/board/','Board prep'),('/nco/','NCO'),('/cyber/','Cyber'),('/#play','Daily puzzles'),('/about/','Contact')]
     navhtml = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h==current else '') + f'>{t}</a>' for h,t in nav)
     html = f'''<!doctype html>
 <html lang="en">
@@ -52,7 +52,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
     <h1>Board prep, cyber training and a daily puzzle, all in one place.</h1>
     <p class="lede">This is Shelby's site. If you asked for help studying or getting into cyber, the list you need is below. Save the link, share it, and come back each morning for a quick puzzle.</p>
     <ol class="steps">
-      <li><b class="n">1</b><span><strong>Resource lists</strong> for board prep and cyber, each with a short link</span></li>
+      <li><b class="n">1</b><span><strong>Resource lists</strong> for board prep, NCOs and cyber, each with a short link</span></li>
       <li><b class="n">2</b><span><strong>Daily puzzles</strong> that reset every morning</span></li>
       <li><b class="n">3</b><span><strong>Hot Seat</strong> to practice board questions against the clock</span></li>
     </ol>
@@ -69,7 +69,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
       <div class="card share-card">
         <div class="body">
           <h3>Board prep</h3>
-          <p class="muted">Study topics with links to the official publications, plus a board-day checklist.</p>
+          <p class="muted">Flashcards, quick quizzes, the creeds and a library of the regs boards ask about.</p>
           <span class="shortlink" data-shortlink="/board">/board</span>
           <a href="/board/">Open the list</a>
         </div>
@@ -77,8 +77,17 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
       </div>
       <div class="card share-card">
         <div class="body">
+          <h3>NCO resources</h3>
+          <p class="muted">Regs, NCOERs, career tools, leader reading and where to get Soldiers help.</p>
+          <span class="shortlink" data-shortlink="/nco">/nco</span>
+          <a href="/nco/">Open the list</a>
+        </div>
+        <img class="qr" src="/assets/qr-nco.svg" alt="QR code for the NCO resources list" onerror="this.remove()">
+      </div>
+      <div class="card share-card">
+        <div class="body">
           <h3>Getting into cyber</h3>
-          <p class="muted">Where to start, by level: TryHackMe, OverTheWire, picoCTF, Hack The Box and a certification roadmap.</p>
+          <p class="muted">Where to start, by level: free courses, offense and defense labs, tools, podcasts and certifications.</p>
           <span class="shortlink" data-shortlink="/cyber">/cyber</span>
           <a href="/cyber/">Open the list</a>
         </div>
@@ -281,7 +290,7 @@ page('board/creeds/index.html', "Soldier's Creed, NCO Creed and Army Song | SSG 
 
 # ---------- Cyber ----------
 page('cyber/index.html', 'Getting into cyber | SSG Seale',
- 'Where to start in cyber, sorted by level: TryHackMe, OverTheWire, picoCTF, Hack The Box and certification paths.', '''
+ 'Where to start in cyber, sorted by level: free courses, offensive and defensive labs, tools, podcasts, certifications and funding.', """
 <main class="wrap" style="gap: 40px">
   <div class="page-head">
     <div style="max-width: 620px">
@@ -298,28 +307,120 @@ page('cyber/index.html', 'Getting into cyber | SSG Seale',
       <li><a href="https://overthewire.org/wargames/bandit/">OverTheWire: Bandit</a> <span class="tag">Beginner</span><p>Learn the Linux command line by solving levels over SSH.</p></li>
       <li><a href="https://picoctf.org/">picoCTF</a> <span class="tag">Beginner</span><p>Capture-the-flag puzzles from Carnegie Mellon, with a practice gym open year-round.</p></li>
       <li><a href="https://www.professormesser.com/">Professor Messer</a> <span class="tag">Beginner</span><p>Free video courses for CompTIA A+, Network+ and Security+.</p></li>
+      <li><a href="https://skillsforall.com/">Cisco Skills for All</a> <span class="tag">Beginner</span><p>Free self-paced courses in networking and cybersecurity basics.</p></li>
+      <li><a href="https://niccs.cisa.gov/education-training/cisa-learning">CISA Learning</a> <span class="tag">Free</span><p>Free federal cyber training, open to service members and veterans.</p></li>
     </ul>
   </section>
   <section class="level">
-    <h2>2. Hands-on labs</h2>
+    <h2>2. Hands-on labs: offense</h2>
     <ul class="res-list">
       <li><a href="https://academy.hackthebox.com/">Hack The Box Academy</a> <span class="tag">Intermediate</span><p>Structured modules from fundamentals to advanced offensive and defensive topics.</p></li>
       <li><a href="https://www.hackthebox.com/">Hack The Box labs</a> <span class="tag">Intermediate</span><p>Realistic machines to break into once you have the basics.</p></li>
       <li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a> <span class="tag">Intermediate</span><p>Free, in-depth web hacking labs.</p></li>
-      <li><a href="https://cyberdefenders.org/">CyberDefenders</a> <span class="tag">Blue team</span><p>Defensive labs: forensics, log analysis and threat hunting.</p></li>
+      <li><a href="https://pwn.college/">pwn.college</a> <span class="tag">Intermediate</span><p>Free course from Arizona State on Linux, binaries and exploitation, with hands-on challenges.</p></li>
+      <li><a href="https://academy.tcm-sec.com/">TCM Security Academy</a> <span class="tag">Intermediate</span><p>Affordable practical courses on pentesting, Active Directory and more. Some are free.</p></li>
+      <li><a href="https://www.vulnhub.com/">VulnHub</a> <span class="tag">Practice</span><p>Free vulnerable virtual machines to download and attack at home.</p></li>
     </ul>
   </section>
   <section class="level">
-    <h2>3. Certifications</h2>
+    <h2>3. Hands-on labs: defense</h2>
+    <ul class="res-list">
+      <li><a href="https://cyberdefenders.org/">CyberDefenders</a> <span class="tag">Blue team</span><p>Forensics, log analysis and threat hunting labs.</p></li>
+      <li><a href="https://letsdefend.io/">LetsDefend</a> <span class="tag">Blue team</span><p>Work alerts like a SOC analyst in a simulated security operations center.</p></li>
+      <li><a href="https://blueteamlabs.online/">Blue Team Labs Online</a> <span class="tag">Blue team</span><p>Defensive investigations and challenges, many free.</p></li>
+      <li><a href="https://www.malware-traffic-analysis.net/">Malware Traffic Analysis</a> <span class="tag">Practice</span><p>Real packet captures with exercises and answers. Great for Wireshark practice.</p></li>
+      <li><a href="https://www.antisyphontraining.com/">Antisyphon Training</a> <span class="tag">Courses</span><p>Live classes with pay-what-you-can options and free webcasts.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>4. Everyday tools and references</h2>
+    <ul class="res-list">
+      <li><a href="https://gchq.github.io/CyberChef/">CyberChef</a> <span class="tag">Tool</span><p>Decode, convert and analyze data right in the browser.</p></li>
+      <li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> <span class="tag">Reference</span><p>The common language for how attackers operate.</p></li>
+      <li><a href="https://gtfobins.github.io/">GTFOBins</a> <span class="tag">Reference</span><p>How normal Linux programs can be abused for privilege escalation.</p></li>
+      <li><a href="https://explainshell.com/">explainshell</a> <span class="tag">Tool</span><p>Paste a command and see what every part does.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>5. Listen and read</h2>
+    <ul class="res-list">
+      <li><a href="https://darknetdiaries.com/">Darknet Diaries</a> <span class="tag">Podcast</span><p>True stories from the dark side of the internet. A great way to get hooked.</p></li>
+      <li><a href="https://isc.sans.edu/">SANS Internet Storm Center</a> <span class="tag">News</span><p>Daily handler diaries and a five-minute daily podcast on current threats.</p></li>
+      <li><a href="https://krebsonsecurity.com/">Krebs on Security</a> <span class="tag">News</span><p>In-depth reporting on cybercrime.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>6. Certifications and careers</h2>
     <ul class="res-list">
       <li><a href="https://pauljerimy.com/security-certification-roadmap/">Security certification roadmap</a> <span class="tag">Planning</span><p>A visual map of cyber certifications by area and level.</p></li>
+      <li><a href="https://public.cyber.mil/wid/dod8140/qualifications-matrices">DoD 8140 qualification matrices</a> <span class="tag">DoD</span><p>Which certifications qualify for which DoD cyber work roles.</p></li>
+      <li><a href="https://www.cyberseek.org/pathway.html">CyberSeek career pathway</a> <span class="tag">Careers</span><p>Cyber job roles, the skills they need, and how people move between them.</p></li>
       <li><a href="https://www.armyignited.army.mil/">ArmyIgnitED</a> <span class="tag">Funding</span><p>Where Soldiers apply for Credentialing Assistance to help pay for certifications.</p></li>
+      <li><a href="https://www.cool.osd.mil/army/">Army COOL</a> <span class="tag">Funding</span><p>See which certifications Credentialing Assistance covers for your MOS.</p></li>
+      <li><a href="https://ivmf.syracuse.edu/programs/o2o">Onward to Opportunity</a> <span class="tag">Transition</span><p>Free IT and cyber certification training for transitioning service members.</p></li>
+      <li><a href="https://skillbridge.osd.mil/">DoD SkillBridge</a> <span class="tag">Transition</span><p>Train with a civilian employer during your last months of service.</p></li>
     </ul>
-    <p class="note" style="margin-top: 12px">Not sure where to start? Ask me. I'm happy to point you in the right direction.</p>
   </section>
+  <p class="note">Not sure where to start? <a href="/about/" data-contact="Cyber question from ssgseale.com">Ask me</a>. I'm happy to point you in the right direction.</p>
   <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
 </main>
-''', current='/cyber/')
+""", current='/cyber/')
+
+# ---------- NCO resources ----------
+page('nco/index.html', 'NCO resources | SSG Seale',
+ 'Go-to sites for NCOs: regs and doctrine, careers and NCOERs, leader development, and taking care of Soldiers.', """
+<main class="wrap" style="gap: 40px">
+  <div class="page-head">
+    <div style="max-width: 620px">
+      <p class="eyebrow">Resource list</p>
+      <h1>NCO resources</h1>
+      <p class="muted">Go-to sites for NCOs, from regs and NCOERs to taking care of Soldiers.</p>
+    </div>
+    <div class="qr-block no-print"><img src="/assets/qr-nco.svg" alt="QR code for this page" onerror="this.parentNode.remove()"><div>Scan to share</div></div>
+  </div>
+  <section class="level">
+    <h2>1. Standards and doctrine</h2>
+    <ul class="res-list">
+      <li><a href="https://armypubs.army.mil/">Army Publishing Directorate</a> <span class="tag">Regs and forms</span><p>The official home of every regulation, pamphlet, field manual and DA form. Always check the current version here.</p></li>
+      <li><a href="https://www.google.com/search?q=site%3Aarmypubs.army.mil+%22TC+7-22.7%22">TC 7-22.7, The NCO Guide</a> <span class="tag">Read this</span><p>The NCO handbook, updated in 2025. Duties, the NCO support channel, and leading Soldiers day to day.</p></li>
+      <li><a href="https://atn.army.mil/">Army Training Network (ATN)</a> <span class="tag">Training</span><p>Training management help for FM 7-0, plus guides for ATIS Training, which replaced DTMS.</p></li>
+      <li><a href="https://www.army.mil/call">Center for Army Lessons Learned</a> <span class="tag">Training</span><p>Handbooks and lessons from units in the field on almost every topic.</p></li>
+      <li><a href="https://www.army.mil/aft/">Army Fitness Test (AFT)</a> <span class="tag">Fitness</span><p>Events, standards and scoring for the Army Fitness Test.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>2. Your Soldiers' careers</h2>
+    <ul class="res-list">
+      <li><a href="https://ipps-a.army.mil/">IPPS-A</a> <span class="tag">Personnel</span><p>Personnel and pay system. Soldiers review their Soldier Talent Profile (STP) here.</p></li>
+      <li><a href="https://actnow.army.mil/">Army Career Tracker</a> <span class="tag">Development</span><p>Individual Development Plans, career maps and leader-to-Soldier mentoring.</p></li>
+      <li><a href="https://evaluations.hrc.army.mil/">Evaluation Entry System</a> <span class="tag">NCOERs</span><p>Where NCOERs are written and routed.</p></li>
+      <li><a href="https://www.hrc.army.mil/">Human Resources Command</a> <span class="tag">HR</span><p>Enlisted promotions, assignments, records and the cutoff scores.</p></li>
+      <li><a href="https://www.armyignited.army.mil/">ArmyIgnitED</a> <span class="tag">Education</span><p>Tuition Assistance and Credentialing Assistance requests.</p></li>
+      <li><a href="https://www.cool.osd.mil/army/">Army COOL</a> <span class="tag">Credentials</span><p>Find civilian certifications that match an MOS and see what Credentialing Assistance covers.</p></li>
+      <li><a href="https://myarmybenefits.us.army.mil/">My Army Benefits</a> <span class="tag">Benefits</span><p>Plain-language fact sheets on pay, education, retirement and family benefits.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>3. Leader development</h2>
+    <ul class="res-list">
+      <li><a href="https://www.armyupress.army.mil/Journals/NCO-Journal/">NCO Journal</a> <span class="tag">Reading</span><p>Articles written by NCOs, for NCOs, from Army University Press.</p></li>
+      <li><a href="https://www.armyupress.army.mil/">Army University Press</a> <span class="tag">Reading</span><p>Military Review, professional reading and free books.</p></li>
+      <li><a href="https://fromthegreennotebook.com/">From the Green Notebook</a> <span class="tag">Reading</span><p>Short, practical essays on leadership from service members.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>4. Taking care of Soldiers</h2>
+    <ul class="res-list">
+      <li><a href="https://www.veteranscrisisline.net/">Military and Veterans Crisis Line</a> <span class="tag">24/7</span><p>Dial 988 and press 1, or text 838255. Free and confidential.</p></li>
+      <li><a href="https://www.militaryonesource.mil/">Military OneSource</a> <span class="tag">Support</span><p>Free counseling, financial coaching and family help. Call 800-342-9647.</p></li>
+      <li><a href="https://www.armyemergencyrelief.org/">Army Emergency Relief</a> <span class="tag">Financial</span><p>Zero-interest loans and grants for Soldiers in a financial emergency.</p></li>
+      <li><a href="https://www.armyresilience.army.mil/">Army Resilience Directorate</a> <span class="tag">Programs</span><p>SHARP, suicide prevention, substance abuse and resilience resources in one place.</p></li>
+    </ul>
+  </section>
+  <p class="note">Links change. If one breaks or you know a good site that belongs here, <a href="/about/" data-contact="NCO resource suggestion for ssgseale.com">let me know</a>.</p>
+  <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
+</main>
+""", current='/nco/')
 
 # ---------- About ----------
 page('about/index.html', 'Contact | SSG Seale', 'Get in touch with Shelby.', '''

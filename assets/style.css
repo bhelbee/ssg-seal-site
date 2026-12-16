@@ -259,3 +259,4 @@ main.board-main { padding-top: 32px; gap: 40px; }
 }
 .study-layout > * { min-width: 0; }
 @media (max-width: 640px) { .topic-list { max-width: 100%; } }
+.share-card .body { min-width: 0; }

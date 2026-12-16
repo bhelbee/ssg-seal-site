@@ -1,5 +1,5 @@
 // Decoded quote bank. Append only: never change or reuse an id, because the
-// daily schedule refers to quotes by id. Keep quotes 25 to 90 letters, well
+// daily schedule refers to quotes by id. Keep quotes 15 to 90 letters, well
 // attested, and in the public domain. Row: { id, q: quote, a: author }
 window.DECODED_BANK = [
   { id: 'dq001', q: 'Well done is better than well said.', a: 'Benjamin Franklin' },
