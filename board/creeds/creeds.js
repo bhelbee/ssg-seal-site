@@ -36,7 +36,10 @@
     return frag;
   }
   function firstWordsLine(line) {
-    var sp = line.indexOf(' ');
+    // Show the first two words (most creed lines start with "I"), or one word on very short lines.
+    var words = line.split(' ');
+    var n = words.length > 3 ? 2 : 1;
+    var sp = words.length > 1 ? words.slice(0, n).join(' ').length : -1;
     var b = el('button', 'hideline');
     b.type = 'button';
     var first = sp < 0 ? line : line.slice(0, sp);
