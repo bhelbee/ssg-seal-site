@@ -22,7 +22,8 @@ Live at https://ssgseale.com, served by GitHub Pages straight from the `main` br
 ## Common updates
 
 - **Add or change a resource:** edit `board/index.html` or `cyber/index.html`. The pages are generated from `tools/build.py`; edit there and run `python3 tools/build.py .` to keep them in sync.
-- **Add Bridge puzzles:** add rows to `play/bridge/bridges.js`.
+- **Daily puzzles:** each game has a dated `schedule.js` (that day's puzzles) and a fallback bank. A weekly scheduled task appends the next week of dates every Sunday. Only add future dates; never edit today or past days. Run `node tools/check-puzzles.js` before publishing.
+- **Bridge bank:** fallback rows live in `play/bridge/bridges.js`; dated puzzles in `play/bridge/schedule.js`.
 - **QR codes:** already made for ssgseale.com. If the domain changes, run `python3 tools/make-qr.py newdomain.com`.
 
 ## Coming next
