@@ -1,0 +1,32 @@
+/* Decoded (loads after bridge.css) */
+.dc-wrap { max-width: 720px; }
+.dc-board { display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: center; padding: 8px 0; }
+.dc-word { display: inline-flex; gap: 4px; align-items: flex-end; }
+.dc-cell { font: inherit; width: 34px; padding: 0; border: 0; background: transparent; color: #FAF8F4; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dc-cell .g { width: 34px; height: 40px; border-radius: 6px; background: #2A3040; border-bottom: 3px solid #4A5163; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 22px; }
+.dc-cell .c { font-size: 13px; font-weight: 600; color: #CFD2DA; letter-spacing: .04em; }
+.dc-cell.sel .g { background: #E9A38F; color: #1F2430; border-color: #FAF8F4; }
+.dc-cell.sel .c { color: #E9A38F; }
+.dc-cell.locked .g { background: #FAF8F4; color: #1F2430; border-color: #FAF8F4; }
+.dc-cell.wrong .g { background: #7F3122; border-color: #E9A38F; }
+.dc-punct { font-family: var(--display); font-weight: 700; font-size: 22px; align-self: flex-start; padding-top: 8px; }
+.dc-tools { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.dc-tools .btn { min-height: 44px; padding: 8px 18px; }
+.dc-tools .btn:disabled { opacity: .45; cursor: default; }
+.dc-count { color: #CFD2DA; font-size: 14px; text-align: center; }
+.dc-keys { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; max-width: 520px; margin: 0 auto; }
+.dc-krow { display: flex; gap: 5px; width: 100%; justify-content: center; }
+.dc-krow button { font: inherit; font-weight: 700; flex: 1 1 0; max-width: 46px; min-width: 0; height: 54px; border-radius: 8px; border: 0; background: #4A5163; color: #FAF8F4; cursor: pointer; }
+.dc-krow button.used { background: #2A3040; color: #8A90A0; }
+.dc-krow button.wide { max-width: 80px; flex: 1.6 1 0; font-size: 13px; }
+.dc-quote { font-family: var(--display); font-size: clamp(22px, 4vw, 30px); line-height: 1.3; font-weight: 600; }
+.dc-author { color: #E9A38F; font-weight: 600; }
+@media (max-width: 480px) {
+  .dc-board { gap: 12px 12px; }
+  .dc-word { gap: 3px; }
+  .dc-cell, .dc-cell .g { width: 26px; }
+  .dc-cell .g { height: 34px; font-size: 18px; }
+  .dc-cell .c { font-size: 11px; }
+  .dc-punct { font-size: 18px; }
+  .dc-krow button { height: 50px; }
+}

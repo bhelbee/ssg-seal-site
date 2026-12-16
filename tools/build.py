@@ -98,7 +98,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
       <div class="card">
         <h3>Decoded</h3>
         <p class="muted">A famous quote, scrambled with a secret letter swap. Crack the code.</p>
-        <span class="soon push">Coming soon</span>
+        <a class="btn btn-outline push" style="align-self: flex-start" href="/play/decoded/">Crack today's code</a>
       </div>
       <div class="card">
         <h3>Hot Seat</h3>
@@ -409,4 +409,32 @@ page('play/hotseat/index.html', 'Hot Seat | Daily board questions | SSG Seale',
 <script src="/play/hotseat/schedule.js"></script>
 <script src="/play/hotseat/hotseat.js"></script>
 ''', current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css">')
+page('play/decoded/index.html', 'Decoded | Daily cryptogram | SSG Seale',
+ 'A famous quote, scrambled with a secret letter swap. Crack the code. New every morning.', """
+<main class="bridge-wrap dc-wrap">
+  <div class="bridge-top"><h1>Decoded</h1><p id="dc-date" class="bridge-date"></p></div>
+  <section id="dc-play" class="hs-panel" style="gap: 18px">
+    <p class="bridge-help">Every letter in today's quote has been swapped for another one. Tap a box, then type the real letter. Small letters under each box are the code.</p>
+    <div id="dc-board" class="dc-board" aria-label="Puzzle"></div>
+    <p id="dc-count" class="dc-count"></p>
+    <p id="dc-msg" class="bridge-msg" aria-live="polite"></p>
+    <div class="dc-tools">
+      <button type="button" id="dc-check" class="btn btn-outline-light">Check</button>
+      <button type="button" id="dc-hint" class="btn btn-outline-light">Hint</button>
+    </div>
+    <div id="dc-keys" class="dc-keys" aria-label="Keyboard"></div>
+  </section>
+  <section id="dc-end" class="hs-panel" hidden>
+    <p class="bridge-label">Today's quote</p>
+    <p id="dc-quote" class="dc-quote"></p>
+    <p id="dc-author" class="dc-author"></p>
+    <p id="dc-stats" class="bridge-help"></p>
+    <div class="bridge-buttons"><button type="button" id="dc-share" class="btn btn-coral">Share result</button><a class="btn btn-outline-light" href="/play/bridge/">Play Bridge</a></div>
+  </section>
+  <details class="how"><summary>How it works</summary><p>Everyone gets the same quote each day, and each code letter always stands for the same real letter. Short words like A, I and THE are good places to start. Check marks wrong letters in red. You get three hints a day, and each one fills in a letter for you.</p></details>
+</main>
+<script src="/play/decoded/quotes.js"></script>
+<script src="/play/decoded/schedule.js"></script>
+<script src="/play/decoded/decoded.js"></script>
+""", current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css"><link rel="stylesheet" href="/play/decoded/decoded.css">')
 print('built')
