@@ -2,7 +2,6 @@
 title: Counseling that isn't a checkbox
 tag: Counseling
 summary: How to turn a required counseling session into a conversation your Soldier actually gets something out of.
-draft: true
 ---
 Every NCO has seen it: a stack of counseling forms filled out the night before an inspection, signed by Soldiers who barely remember the conversation. That is counseling as a checkbox. It satisfies the requirement and helps no one.
 

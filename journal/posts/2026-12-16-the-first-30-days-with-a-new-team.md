@@ -2,7 +2,6 @@
 title: The first 30 days with a new team
 tag: Leadership
 summary: A simple routine for your first month as a new team or squad leader, from initial counseling to learning every Soldier's story.
-draft: true
 ---
 The first month with a new team sets the tone for everything after it. Your Soldiers are watching to see what kind of leader you are, and they will decide faster than you think. Here is a simple routine that works.
 

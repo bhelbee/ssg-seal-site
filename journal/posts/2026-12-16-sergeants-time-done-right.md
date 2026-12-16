@@ -2,7 +2,6 @@
 title: Sergeant's Time done right
 tag: Training
 summary: Small-team training that sticks. Plan it like a mission, run it like a range, and finish with an honest AAR.
-draft: true
 ---
 Sergeant's Time Training belongs to NCOs. It is our chance to train our own Soldiers on the individual and small-team tasks we know they need. Too often it becomes a slideshow in a classroom. It does not have to.
 
