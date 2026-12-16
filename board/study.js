@@ -41,7 +41,11 @@
   function cardsFor(topic) { return CARDS.filter(function (c) { return topic === 'all' || c.t === topic; }); }
   function masteredIn(list) { return list.filter(function (c) { return save.m[key(c)]; }).length; }
   function topicOf(id) { return TOPICS.filter(function (t) { return t.id === id; })[0] || { name: '', abbr: '' }; }
-  function pubLink(pub) { return 'https://www.google.com/search?q=' + encodeURIComponent('site:armypubs.army.mil "' + pub + '"'); }
+  function pubLink(pub) {
+    if (pub === 'MCM') return 'https://www.google.com/search?q=' + encodeURIComponent('Manual for Courts-Martial current edition site:jsc.defense.gov');
+    return 'https://www.google.com/search?q=' + encodeURIComponent('site:armypubs.army.mil "' + pub + '"');
+  }
+  function pubLabel(pub) { return pub === 'MCM' ? 'Look up the Manual for Courts-Martial' : 'Look up ' + pub + ' on Army Pubs'; }
   function shuffle(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -109,7 +113,7 @@
     $('fc-text').textContent = f ? c.a : c.q;
     $('fc-hint').textContent = f ? 'Did you get it? Grade yourself below.' : 'Say your answer out loud, then tap to flip.';
     $('fc-src').href = pubLink(c.pub);
-    $('fc-src').textContent = 'Look up ' + c.pub + ' on Army Pubs';
+    $('fc-src').textContent = pubLabel(c.pub);
     $('fc-src-row').hidden = !f;
     $('fc-show').hidden = f;
     $('fc-grade').hidden = !f;
@@ -146,8 +150,14 @@
   TOPICS.forEach(function (t) { var o = document.createElement('option'); o.value = t.id; o.textContent = t.name; sel.appendChild(o); });
   function choicesFor(c) {
     if (c.choices) return { list: c.choices.slice(), answer: c.answer };
-    var pool = shuffle(cardsFor(c.t).filter(function (o) { return o.a !== c.a; }).map(function (o) { return o.a; }));
-    if (pool.length < 3) pool = pool.concat(shuffle(CARDS.filter(function (o) { return o.t !== c.t; }).map(function (o) { return o.a; })));
+    // Prefer wrong answers from the same topic that look like the right one (similar length, same "Article"/"DA Form" style).
+    function score(a) {
+      var sameStart = a.split(' ')[0] === c.a.split(' ')[0] ? 0 : 0.5;
+      return Math.abs(Math.log((a.length + 5) / (c.a.length + 5))) + sameStart + Math.random() * 0.35;
+    }
+    var pool = cardsFor(c.t).filter(function (o) { return o.a !== c.a; }).map(function (o) { return o.a; });
+    if (pool.length < 3) pool = pool.concat(CARDS.filter(function (o) { return o.t !== c.t; }).map(function (o) { return o.a; }));
+    pool = pool.map(function (a) { return { a: a, s: score(a) }; }).sort(function (x, y) { return x.s - y.s; }).map(function (x) { return x.a; });
     var list = shuffle([c.a].concat(pool.slice(0, 3)));
     return { list: list, answer: list.indexOf(c.a) };
   }
@@ -187,7 +197,7 @@
     $('quiz-verdict').textContent = ok ? 'Correct.' : 'Not quite.';
     $('quiz-verdict').className = ok ? 'good' : 'bad';
     $('quiz-src').href = pubLink(item.c.pub);
-    $('quiz-src').textContent = 'Look up ' + item.c.pub + ' on Army Pubs';
+    $('quiz-src').textContent = pubLabel(item.c.pub);
     $('quiz-next').textContent = quiz.i + 1 < quiz.qs.length ? 'Next question' : 'See score';
     $('quiz-feedback').hidden = false;
     $('quiz-next').focus();

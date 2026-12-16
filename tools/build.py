@@ -189,6 +189,15 @@ PUBS = [
  ('AR 600-20','Army command policy','Chain of command, NCO support channel, and the open door policy.'),
  ('AR 600-8-19','Enlisted promotions','How enlisted promotions and boards work.'),
  ('ADP 1','The Army',"The Army's mission, history and purpose."),
+ ('TC 7-22.7','The NCO Guide','The NCO handbook, updated in 2025.'),
+ ('TC 7-21.13',"The Soldier's Guide",'Revised in September 2025. Basics every Soldier should know.'),
+ ('AR 623-3','Evaluation Reporting System','NCOERs and rating chains (procedures in DA PAM 623-3).'),
+ ('AR 600-8-22','Military awards','Awards, decorations and how to recommend them.'),
+ ('AR 600-25','Salutes, honors and courtesy','Military customs and courtesies.'),
+ ('AR 600-9','Army Body Composition Program','Body composition standards, as updated by Army directives.'),
+ ('FM 5-0','Planning and orders production','Troop leading procedures and the five-paragraph OPORD.'),
+ ('TC 4-02.1','First aid','Tactical Combat Casualty Care basics.'),
+ ('TC 3-25.26','Map reading and land navigation','Terrain features, grids, azimuths and declination.'),
 ]
 def pub_tile(num, name, desc):
     q = 'https://www.google.com/search?q=' + ('site%3Aarmypubs.army.mil+%22' + num.replace(' ','+') + '%22')
@@ -234,7 +243,7 @@ page('board/index.html', 'Board study | SSG Seale',
   <section data-panel="quiz" class="quiz" hidden aria-label="Quick quiz">
     <div id="quiz-intro" class="quiz-card">
       <h2>Quick quiz</h2>
-      <p class="muted">Ten multiple-choice questions. Right answers count toward cards mastered.</p>
+      <p class="muted">Ten multiple-choice questions from 120+ cards. Right answers count toward cards mastered.</p>
       <label class="quiz-pick">Topic <select id="quiz-topic"><option value="all">All topics</option></select></label>
       <div><button type="button" class="btn btn-primary" id="quiz-start">Start quiz</button></div>
     </div>
