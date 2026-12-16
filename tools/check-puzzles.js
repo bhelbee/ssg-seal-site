@@ -128,8 +128,38 @@ function checkHotSeat() {
 
 // ---------- Decoded ----------
 function checkDecoded() {
-  if (!fs.existsSync(path.join(root, 'play/decoded'))) return console.log('Decoded: not built yet, skipped');
-  console.log('Decoded: folder exists; add checks here once its file format is set');
+  const bankWin = load('play/decoded/quotes.js');
+  if (!bankWin) return console.log('Decoded: not built yet, skipped');
+  const bank = bankWin.DECODED_BANK || [];
+  const sched = (load('play/decoded/schedule.js') || {}).DECODED_SCHEDULE || {};
+  const ids = new Set();
+  const texts = new Set();
+  for (const r of bank) {
+    const where = `Decoded ${r && r.id}`;
+    if (!r || !r.id) { err('Decoded: a bank row has no id'); continue; }
+    if (ids.has(r.id)) err(`${where}: duplicate id`);
+    ids.add(r.id);
+    if (typeof r.q !== 'string' || typeof r.a !== 'string' || !r.a.trim()) { err(`${where}: needs q (quote) and a (author)`); continue; }
+    const letters = (r.q.match(/[A-Za-z]/g) || []).length;
+    if (letters < 15 || letters > 90) err(`${where}: quote has ${letters} letters (keep 15 to 90)`);
+    const norm = r.q.toLowerCase().replace(/[^a-z]+/g, '');
+    if (texts.has(norm)) err(`${where}: same quote as another row`);
+    texts.add(norm);
+  }
+  const dates = Object.keys(sched);
+  if (dates.join() !== dates.slice().sort().join()) err('Decoded: schedule dates are out of order');
+  const lastUsed = new Map();
+  for (const d of dates.sort()) {
+    const id = sched[d];
+    if (!isDate(d)) { err(`Decoded ${d}: bad date`); continue; }
+    if (typeof id !== 'string') { err(`Decoded ${d}: must be one quote id string`); continue; }
+    if (!ids.has(id)) err(`Decoded ${d}: unknown id ${id}`);
+    if (lastUsed.has(id) && daysBetween(lastUsed.get(id), d) < 60) err(`Decoded ${d}: ${id} reused within 60 days (last ${lastUsed.get(id)})`);
+    lastUsed.set(id, d);
+  }
+  const ahead = queuedThrough(new Set(dates));
+  console.log(`Decoded: ${bank.length} quotes, ${dates.length} scheduled days, ${ahead} queued after ${today}`);
+  if (ahead < 7) warn(`Decoded: only ${ahead} days queued ahead`);
 }
 
 for (const fn of [checkBridge, checkHotSeat, checkDecoded]) {
