@@ -58,6 +58,7 @@ def page(path, title, desc, body, current=None, extra_head=''):
   <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
 </footer>
 <script src="/assets/contact.js"></script>
+<script data-goatcounter="https://bhelbee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
