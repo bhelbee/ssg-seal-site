@@ -44,7 +44,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
  'Board prep and cyber training resource lists, plus a quick daily puzzle. Run by Shelby.', '''
 <section class="wrap hero">
   <figure>
-    <img src="/assets/ssg-seale-badge.svg" alt="SSG Seale, the site mascot: a proud seal in profile wearing a beret with staff sergeant rank" width="300" height="300">
+    <img src="/assets/ssg-seale-badge-600.png" alt="SSG Seale, the site mascot: a proud seal in profile wearing a beret with staff sergeant rank" width="300" height="300">
     <figcaption>SSG Seale, site mascot</figcaption>
   </figure>
   <div class="hero-copy">
@@ -133,7 +133,7 @@ def board_band(title, active, stats=True):
   <div class="wrap">
     <div class="band-top">
       <div class="band-title">
-        <img src="/assets/ssg-seale-badge.svg" alt="" width="88" height="88">
+        <img src="/assets/ssg-seale-badge-600.png" alt="" width="88" height="88">
         <div><p class="eyebrow">Board prep</p><h1>{title}</h1></div>
       </div>
       {st}
@@ -324,7 +324,7 @@ page('cyber/index.html', 'Getting into cyber | SSG Seale',
 # ---------- About ----------
 page('about/index.html', 'Contact | SSG Seale', 'Get in touch with Shelby.', '''
 <main class="wrap" style="gap: 24px; max-width: 640px; padding-top: 32px; align-items: center; text-align: center">
-  <img src="/assets/ssg-seale-badge.svg" alt="SSG Seale badge" width="160" height="160">
+  <img src="/assets/ssg-seale-badge-600.png" alt="SSG Seale badge" width="160" height="160">
   <h1 style="font-size: 40px">Get in touch</h1>
   <p class="muted">Questions, or a resource I should add? Send me a note.</p>
   <a class="btn btn-primary" href="/about/" data-contact="Hello from ssgseale.com">Contact me</a>
