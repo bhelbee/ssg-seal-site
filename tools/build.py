@@ -1,9 +1,24 @@
 import os, sys
 ROOT = sys.argv[1]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">'
+import re
+def add_jump_links(body):
+    heads = re.findall(r'<section class="level">\n    <h2>(.*?)</h2>', body)
+    links = []
+    for i, h in enumerate(heads):
+        sid = 'sec-%d' % (i + 1)
+        body = body.replace('<section class="level">\n    <h2>' + h + '</h2>', '<section class="level" id="' + sid + '">\n    <h2>' + h + '</h2>', 1)
+        links.append('<a href="#' + sid + '">' + re.sub(r'^\d+\.\s*', '', h) + '</a>')
+    nav = '  <nav class="jump no-print" aria-label="Jump to section">' + ''.join(links) + '</nav>\n'
+    return body.replace('  <section class="level"', nav + '  <section class="level"', 1)
+
 def page(path, title, desc, body, current=None, extra_head=''):
-    nav = [('/board/','Board prep'),('/nco/','NCO'),('/cyber/','Cyber'),('/#play','Daily puzzles'),('/about/','Contact')]
+    nav = [('/board/','Board prep'),('/nco/','NCO'),('/cyber/','Cyber'),('/#play','Puzzles'),('/about/','Contact')]
     navhtml = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h==current else '') + f'>{t}</a>' for h,t in nav)
+    url = 'https://ssgseale.com/' + (path[:-len('index.html')] if path.endswith('index.html') else path)
+    if path in ('cyber/index.html', 'nco/index.html'):
+        body = add_jump_links(body)
+    body = body.replace('<img class="qr"', '<img loading="lazy" decoding="async" class="qr"')
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -13,21 +28,32 @@ def page(path, title, desc, body, current=None, extra_head=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="/assets/ssg-seale-badge.png">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SSG Seale">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://ssgseale.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSG Seale badge: a seal in a beret, with the words Board prep, NCO and cyber resources, plus daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2430">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="/assets/style.css">
 {extra_head}
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
     <nav class="site-nav" aria-label="Main">{navhtml}</nav>
   </div>
 </header>
-{body}
+{body.replace('<main', '<main id="main"', 1)}
 <footer class="site-footer">
   <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
 </footer>
@@ -64,7 +90,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
 </section>
 <main class="wrap">
   <section id="links">
-    <div class="section-head"><div><h2>Resources I share</h2><p class="muted">Each list has a short link and a QR code, so it's easy to text, print or hand out.</p></div></div>
+    <div class="section-head"><div><h2>Resources I share</h2><p class="muted">Each list has a short link and a QR code, so it's easy to text, print or hand out.</p></div><a class="btn btn-outline" href="/card/">Print business cards</a></div>
     <div class="grid">
       <div class="card share-card">
         <div class="body">
@@ -97,6 +123,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
   </section>
   <section id="play">
     <div class="section-head"><h2>Daily puzzles</h2><span class="muted">New every morning</span></div>
+    <div class="today-strip"><p id="today-label" class="today-label">Today</p><div id="today" class="today-pills"></div></div>
     <div class="grid">
       <div class="card dark">
         <div class="tile-row" aria-hidden="true"><span>SUN</span><span class="gap">?</span><span>HOUSE</span></div>
@@ -127,6 +154,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
     el.textContent = location.host + el.getAttribute('data-shortlink');
   });
 </script>
+<script src="/assets/today.js"></script>
 ''')
 
 # ---------- Board ----------
@@ -537,4 +565,26 @@ page('play/decoded/index.html', 'Decoded | Daily cryptogram | SSG Seale',
 <script src="/play/decoded/schedule.js"></script>
 <script src="/play/decoded/decoded.js"></script>
 """, current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css"><link rel="stylesheet" href="/play/decoded/decoded.css">')
+
+# ---------- Handout card ----------
+CARD_ITEMS = [('board','Board prep','Flashcards, quizzes, creeds'),('nco','NCO resources','Regs, careers, Soldier care'),('cyber','Getting into cyber','Free labs, tools, certs')]
+def biz_card():
+    qrs = ''.join(f'<div class="bc-item"><img src="/assets/qr-{k}.svg" alt="QR code for ssgseale.com/{k}"><b>/{k}</b><span>{t}</span></div>' for k,t,_ in CARD_ITEMS)
+    return f'<div class="biz-card"><div class="bc-top"><img src="/assets/ssg-seale-badge-600.png" alt="" width="44" height="44"><div><strong>SSG Seale</strong><span>ssgseale.com</span></div></div><div class="bc-qrs">{qrs}</div></div>'
+page('card/index.html', 'Printable handout | SSG Seale',
+ 'Print-ready business cards and a one-page handout with QR codes for the board prep, NCO and cyber lists.', '''
+<main class="wrap card-page">
+  <div class="page-head no-print">
+    <div style="max-width: 620px">
+      <p class="eyebrow">Hand these out</p>
+      <h1>Printable handout</h1>
+      <p class="muted">Print a sheet of business cards with all three QR codes. It's sized for standard 2 by 3.5 inch cards, ten to a letter page. Cut along the light lines, or print it on perforated card stock.</p>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="window.print()">Print 10 cards</button></div>
+  </div>
+  <p class="eyebrow no-print">Preview</p>
+  <div class="bc-sheet">''' + ''.join(biz_card() for _ in range(10)) + '''</div>
+  <p class="note no-print">Tip: in the print dialog, set margins to "Default" and scale to 100%. Each QR code opens the matching list.</p>
+</main>
+''', current=None)
 print('built')

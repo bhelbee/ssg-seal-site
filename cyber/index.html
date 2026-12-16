@@ -7,22 +7,33 @@
 <meta name="description" content="Where to start in cyber, sorted by level: free courses, offensive and defensive labs, tools, podcasts, certifications and funding.">
 <meta property="og:title" content="Getting into cyber | SSG Seale">
 <meta property="og:description" content="Where to start in cyber, sorted by level: free courses, offensive and defensive labs, tools, podcasts, certifications and funding.">
-<meta property="og:image" content="/assets/ssg-seale-badge.png">
+<link rel="canonical" href="https://ssgseale.com/cyber/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SSG Seale">
+<meta property="og:url" content="https://ssgseale.com/cyber/">
+<meta property="og:image" content="https://ssgseale.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSG Seale badge: a seal in a beret, with the words Board prep, NCO and cyber resources, plus daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2430">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
-    <nav class="site-nav" aria-label="Main"><a href="/board/">Board prep</a><a href="/nco/">NCO</a><a href="/cyber/" aria-current="page">Cyber</a><a href="/#play">Daily puzzles</a><a href="/about/">Contact</a></nav>
+    <nav class="site-nav" aria-label="Main"><a href="/board/">Board prep</a><a href="/nco/">NCO</a><a href="/cyber/" aria-current="page">Cyber</a><a href="/#play">Puzzles</a><a href="/about/">Contact</a></nav>
   </div>
 </header>
 
-<main class="wrap" style="gap: 40px">
+<main id="main" class="wrap" style="gap: 40px">
   <div class="page-head">
     <div style="max-width: 620px">
       <p class="eyebrow">Resource list</p>
@@ -31,7 +42,8 @@
     </div>
     <div class="qr-block no-print"><img src="/assets/qr-cyber.svg" alt="QR code for this page" onerror="this.parentNode.remove()"><div>Scan to share</div></div>
   </div>
-  <section class="level">
+  <nav class="jump no-print" aria-label="Jump to section"><a href="#sec-1">Start here (free)</a><a href="#sec-2">Hands-on labs: offense</a><a href="#sec-3">Hands-on labs: defense</a><a href="#sec-4">Everyday tools and references</a><a href="#sec-5">Listen and read</a><a href="#sec-6">Certifications and careers</a></nav>
+  <section class="level" id="sec-1">
     <h2>1. Start here (free)</h2>
     <ul class="res-list">
       <li><a href="https://tryhackme.com/">TryHackMe</a> <span class="tag">Beginner</span><p>Guided labs in your browser. Start with the free beginner learning paths.</p></li>
@@ -42,7 +54,7 @@
       <li><a href="https://niccs.cisa.gov/education-training/cisa-learning">CISA Learning</a> <span class="tag">Free</span><p>Free federal cyber training, open to service members and veterans.</p></li>
     </ul>
   </section>
-  <section class="level">
+  <section class="level" id="sec-2">
     <h2>2. Hands-on labs: offense</h2>
     <ul class="res-list">
       <li><a href="https://academy.hackthebox.com/">Hack The Box Academy</a> <span class="tag">Intermediate</span><p>Structured modules from fundamentals to advanced offensive and defensive topics.</p></li>
@@ -53,7 +65,7 @@
       <li><a href="https://www.vulnhub.com/">VulnHub</a> <span class="tag">Practice</span><p>Free vulnerable virtual machines to download and attack at home.</p></li>
     </ul>
   </section>
-  <section class="level">
+  <section class="level" id="sec-3">
     <h2>3. Hands-on labs: defense</h2>
     <ul class="res-list">
       <li><a href="https://cyberdefenders.org/">CyberDefenders</a> <span class="tag">Blue team</span><p>Forensics, log analysis and threat hunting labs.</p></li>
@@ -63,7 +75,7 @@
       <li><a href="https://www.antisyphontraining.com/">Antisyphon Training</a> <span class="tag">Courses</span><p>Live classes with pay-what-you-can options and free webcasts.</p></li>
     </ul>
   </section>
-  <section class="level">
+  <section class="level" id="sec-4">
     <h2>4. Everyday tools and references</h2>
     <ul class="res-list">
       <li><a href="https://gchq.github.io/CyberChef/">CyberChef</a> <span class="tag">Tool</span><p>Decode, convert and analyze data right in the browser.</p></li>
@@ -72,7 +84,7 @@
       <li><a href="https://explainshell.com/">explainshell</a> <span class="tag">Tool</span><p>Paste a command and see what every part does.</p></li>
     </ul>
   </section>
-  <section class="level">
+  <section class="level" id="sec-5">
     <h2>5. Listen and read</h2>
     <ul class="res-list">
       <li><a href="https://darknetdiaries.com/">Darknet Diaries</a> <span class="tag">Podcast</span><p>True stories from the dark side of the internet. A great way to get hooked.</p></li>
@@ -80,7 +92,7 @@
       <li><a href="https://krebsonsecurity.com/">Krebs on Security</a> <span class="tag">News</span><p>In-depth reporting on cybercrime.</p></li>
     </ul>
   </section>
-  <section class="level">
+  <section class="level" id="sec-6">
     <h2>6. Certifications and careers</h2>
     <ul class="res-list">
       <li><a href="https://pauljerimy.com/security-certification-roadmap/">Security certification roadmap</a> <span class="tag">Planning</span><p>A visual map of cyber certifications by area and level.</p></li>
