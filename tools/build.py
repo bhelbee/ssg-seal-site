@@ -55,7 +55,7 @@ def page(path, title, desc, body, current=None, extra_head='', og_image='/assets
 </header>
 {body.replace('<main', '<main id="main"', 1)}
 <footer class="site-footer">
-  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.<br><small class="privacy">This site counts visits with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>: no cookies, no tracking across sites, and no personal information collected.</small></span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.<br><small class="privacy">This site counts visits with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>: no cookies, no tracking across sites, and no personal information collected.</small></span><a href="/about/#suggest">Suggest a link</a></div>
 </footer>
 <script src="/assets/contact.js"></script>
 <script data-goatcounter="https://bhelbee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -146,7 +146,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
   </section>
   <section class="callout">
     <div><h2 style="font-size: 24px">Know a resource I should add?</h2><p class="muted">Send it my way.</p></div>
-    <a class="btn btn-dark" href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a>
+    <a class="btn btn-dark" href="/about/#suggest">Suggest a link</a>
   </section>
 </main>
 <script>
@@ -399,7 +399,7 @@ page('cyber/index.html', 'Getting into cyber | SSG Seale',
       <li><a href="https://skillbridge.osd.mil/">DoD SkillBridge</a> <span class="tag">Transition</span><p>Train with a civilian employer during your last months of service.</p></li>
     </ul>
   </section>
-  <p class="note">Not sure where to start? <a href="/about/" data-contact="Cyber question from ssgseale.com">Ask me</a>. I'm happy to point you in the right direction.</p>
+  <p class="note">Not sure where to start? <a href="/about/">Ask me</a>. I'm happy to point you in the right direction.</p>
   <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
 </main>
 """, current='/cyber/')
@@ -454,18 +454,27 @@ page('nco/index.html', 'NCO resources | SSG Seale',
       <li><a href="https://www.armyresilience.army.mil/">Army Resilience Directorate</a> <span class="tag">Programs</span><p>SHARP, suicide prevention, substance abuse and resilience resources in one place.</p></li>
     </ul>
   </section>
-  <p class="note">Links change. If one breaks or you know a good site that belongs here, <a href="/about/" data-contact="NCO resource suggestion for ssgseale.com">let me know</a>.</p>
+  <p class="note">Links change. If one breaks or you know a good site that belongs here, <a href="/about/#suggest">let me know</a>.</p>
   <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
 </main>
 """, current='/nco/')
 
 # ---------- About ----------
-page('about/index.html', 'Contact | SSG Seale', 'Get in touch with Shelby.', '''
-<main class="wrap" style="gap: 24px; max-width: 640px; padding-top: 32px; align-items: center; text-align: center">
-  <img src="/assets/ssg-seale-badge-600.png" alt="SSG Seale badge" width="160" height="160">
-  <h1 style="font-size: 40px">Get in touch</h1>
-  <p class="muted">Questions, or a resource I should add? Send me a note.</p>
-  <a class="btn btn-primary" href="/about/" data-contact="Hello from ssgseale.com">Contact me</a>
+page('about/index.html', 'Contact | SSG Seale', 'Get in touch with Shelby, or suggest a resource for the site.', '''
+<main class="wrap contact">
+  <img src="/assets/ssg-seale-badge-600.png" alt="SSG Seale badge" width="140" height="140">
+  <h1>Get in touch</h1>
+  <p class="muted">Questions about board prep, cyber or anything on this site? Send me a note.</p>
+  <div class="contact-card">
+    <span class="label">Email</span>
+    <p class="contact-email" data-contact-text>Turn on JavaScript to see my email address.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="/about/" data-contact="Hello from ssgseale.com">Email me</a><button type="button" class="btn btn-outline" data-copy-email>Copy address</button></div>
+  </div>
+  <div class="contact-card" id="suggest">
+    <h2>Suggest a link</h2>
+    <p class="muted">Know a resource that belongs on the Board prep, NCO or Cyber list, or found a broken link? Send it my way with the link and a sentence on why it's useful.</p>
+    <div><a class="btn btn-dark" href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
+  </div>
 </main>
 ''', current='/about/')
 
