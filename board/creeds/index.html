@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soldier's Creed, NCO Creed and Army Song | SSG Seale</title>
+<meta name="description" content="The Soldier's Creed, the NCO Creed and the Army Song, with a memorize mode that hides words until you tap them.">
+<meta property="og:title" content="Soldier's Creed, NCO Creed and Army Song | SSG Seale">
+<meta property="og:description" content="The Soldier's Creed, the NCO Creed and the Army Song, with a memorize mode that hides words until you tap them.">
+<meta property="og:image" content="/assets/ssg-seale-badge.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
+    <nav class="site-nav" aria-label="Main"><a href="/board/" aria-current="page">Board prep</a><a href="/cyber/">Cyber</a><a href="/#play">Daily puzzles</a><a href="/about/">Contact</a></nav>
+  </div>
+</header>
+<section class="board-band">
+  <div class="wrap">
+    <div class="band-top">
+      <div class="band-title">
+        <img src="/assets/ssg-seale-badge.svg" alt="" width="88" height="88">
+        <div><p class="eyebrow">Board prep</p><h1>Creeds and Army Song</h1></div>
+      </div>
+      <div class="qr-block no-print"><img src="/assets/qr-board.svg" alt="QR code for the board prep page" onerror="this.parentNode.remove()"><span>Scan to share</span></div>
+    </div>
+    <nav class="mode-tabs no-print" aria-label="Board study modes"><a href="/board/#cards" data-tab="cards">Flashcards</a><a href="/board/#quiz" data-tab="quiz">Quick quiz</a><a href="/board/creeds/" data-tab="creeds" aria-current="page">Creeds and Army Song</a><a href="/board/#library" data-tab="library">Reg library</a></nav>
+  </div>
+</section>
+<main class="wrap board-main">
+  <section class="creeds">
+    <div class="creed-tabs" role="tablist" aria-label="Pick a text">
+      <button type="button" role="tab" data-text="soldier">Soldier's Creed</button>
+      <button type="button" role="tab" data-text="nco">NCO Creed</button>
+      <button type="button" role="tab" data-text="song">Army Song</button>
+    </div>
+    <div class="creed-card">
+      <div class="creed-head">
+        <div><h2 id="cr-title"></h2><p id="cr-sub" class="creed-sub" hidden></p></div>
+        <div class="seg no-print" role="group" aria-label="Memorize mode">
+          <button type="button" data-mode="read">Read</button>
+          <button type="button" data-mode="blanks">Some blanks</button>
+          <button type="button" data-mode="first">First words</button>
+        </div>
+      </div>
+      <div id="cr-tools" class="creed-tools no-print" hidden>
+        <span class="muted" id="cr-tip"></span>
+        <span class="btn-row"><button type="button" class="btn btn-outline small" id="cr-newblanks">New blanks</button><button type="button" class="btn btn-outline small" id="cr-reveal">Reveal all</button><button type="button" class="btn btn-outline small" id="cr-hide">Hide again</button></span>
+      </div>
+      <p id="cr-note" class="note" hidden></p>
+      <div id="cr-body" class="creed-text"></div>
+      <p class="note creed-source">Source: <a id="cr-src" href="https://www.army.mil/values/" target="_blank" rel="noopener"></a></p>
+    </div>
+  </section>
+</main>
+<script src="/board/creeds/texts.js"></script>
+<script src="/board/creeds/creeds.js"></script>
+
+<footer class="site-footer">
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
+</footer>
+<script src="/assets/contact.js"></script>
+</body>
+</html>

@@ -121,83 +121,162 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
 ''')
 
 # ---------- Board ----------
-page('board/index.html', 'Board prep | SSG Seale',
- 'Board study flashcards by topic, each answer tied to its regulation on Army Pubs, plus a board-day checklist.', '''
-<main class="wrap" style="gap: 40px">
-  <div class="page-head">
-    <div style="max-width: 620px">
-      <p class="eyebrow">Study tool</p>
-      <h1>Board prep</h1>
-      <p class="muted">Pick a topic, quiz yourself, and check every answer against its source on <a href="https://armypubs.army.mil/">Army Pubs</a>. Regs change, so the current version on Army Pubs always wins.</p>
-    </div>
-    <div class="qr-block no-print"><img src="/assets/qr-board.svg" alt="QR code for this page" onerror="this.parentNode.remove()"><div>Scan to share</div></div>
-  </div>
-
-  <section class="study no-print" aria-labelledby="study-title">
-    <div><h2 id="study-title">Flashcards</h2><p class="muted">Read the question, answer out loud like you're in front of the board, then check yourself. Questions from past Hot Seats are added automatically.</p></div>
-    <div class="chips" id="study-topics" role="group" aria-label="Topics"></div>
-    <div class="study-track" aria-hidden="true"><span id="study-bar"></span></div>
-    <p id="study-progress" class="muted" aria-live="polite"></p>
-    <div class="flashcard" id="study-card">
-      <span class="topic" id="study-topic"></span>
-      <p class="q" id="study-q"></p>
-      <div id="study-answer" hidden>
-        <p class="a" id="study-a"></p>
-        <p class="src">Source: <a id="study-src" href="https://armypubs.army.mil/" target="_blank" rel="noopener"></a></p>
+def board_band(title, active, stats=True):
+    tabs = [('cards','/board/#cards','Flashcards'),('quiz','/board/#quiz','Quick quiz'),('creeds','/board/creeds/','Creeds and Army Song'),('library','/board/#library','Reg library')]
+    t = ''.join(f'<a href="{h}" data-tab="{k}"' + (' aria-current="page"' if k==active else '') + f'>{n}</a>' for k,h,n in tabs)
+    st = '''<div class="stat-tiles" aria-label="Your progress on this device">
+        <div class="stat"><b id="st-mastered">0</b><span>cards mastered</span></div>
+        <div class="stat"><b id="st-deck">0</b><span>cards in deck</span></div>
+        <div class="stat"><b id="st-streak">0</b><span>day streak</span></div>
+      </div>''' if stats else '''<div class="qr-block no-print"><img src="/assets/qr-board.svg" alt="QR code for the board prep page" onerror="this.parentNode.remove()"><span>Scan to share</span></div>'''
+    return f"""<section class="board-band">
+  <div class="wrap">
+    <div class="band-top">
+      <div class="band-title">
+        <img src="/assets/ssg-seale-badge.svg" alt="" width="88" height="88">
+        <div><p class="eyebrow">Board prep</p><h1>{title}</h1></div>
       </div>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="study-reveal">Show answer</button>
-        <div id="study-grade" hidden style="display: flex; gap: 10px; flex-wrap: wrap">
-          <button type="button" class="btn btn-primary" id="study-got">Got it</button>
-          <button type="button" class="btn btn-outline" id="study-again">Study again</button>
+      {st}
+    </div>
+    <nav class="mode-tabs no-print" aria-label="Board study modes">{t}</nav>
+  </div>
+</section>"""
+
+PUBS = [
+ ('ADP 6-22','Army leadership and the profession','Leadership attributes and competencies, the Army Profession, and the Army Values.'),
+ ('ATP 6-22.1','Counseling, coaching and mentoring','Types of counseling, the counseling process, and DA Form 4856.'),
+ ('FM 7-0','Training','How the Army trains and manages training (with ADP 7-0).'),
+ ('FM 7-22','Holistic Health and Fitness (H2F)','The five readiness domains and physical training.'),
+ ('TC 3-21.5','Drill and ceremonies','Commands, positions, and formations.'),
+ ('AR 670-1','Wear and appearance','Uniform standards and grooming (with DA PAM 670-1).'),
+ ('AR 600-20','Army command policy','Chain of command, NCO support channel, and the open door policy.'),
+ ('AR 600-8-19','Enlisted promotions','How enlisted promotions and boards work.'),
+ ('ADP 1','The Army',"The Army's mission, history and purpose."),
+]
+def pub_tile(num, name, desc):
+    q = 'https://www.google.com/search?q=' + ('site%3Aarmypubs.army.mil+%22' + num.replace(' ','+') + '%22')
+    return f'<li class="pub-tile"><span class="pub-num">{num}</span><strong>{name}</strong><p>{desc}</p><a href="{q}" target="_blank" rel="noopener">Find it on Army Pubs</a></li>'
+
+page('board/index.html', 'Board study | SSG Seale',
+ 'Board study flashcards and quick quizzes by topic, each answer tied to its regulation on Army Pubs, plus the creeds and a board-day checklist.', board_band('Board study', 'cards') + '''
+<main class="wrap board-main">
+  <div data-panel="cards" class="study-layout">
+    <aside class="topic-list">
+      <p class="label">Topics</p>
+      <div id="study-topics" role="group" aria-label="Pick a topic"></div>
+      <p class="note">Progress is saved on this device only.</p>
+    </aside>
+    <section class="study-stage" aria-label="Flashcards">
+      <div class="stage-meta"><span id="fc-progress" aria-live="polite"></span><span class="kbd-hint">Press Space to flip, 1 or 2 to grade</span></div>
+      <div class="track"><span id="fc-bar"></span></div>
+      <div id="fc-stage" class="fc-stage">
+        <button type="button" id="fc" class="fc">
+          <span class="fc-top"><span id="fc-side" class="fc-side">Question</span><span id="fc-pub" class="fc-pub"></span></span>
+          <span id="fc-text" class="fc-text"></span>
+          <span class="fc-bottom"><span id="fc-topic"></span> · <span id="fc-hint"></span></span>
+        </button>
+        <p id="fc-src-row" class="fc-src" hidden><a id="fc-src" href="https://armypubs.army.mil/" target="_blank" rel="noopener"></a></p>
+        <button type="button" id="fc-show" class="grade-btn show">Show answer</button>
+        <div id="fc-grade" class="grade-row" hidden>
+          <button type="button" id="fc-again" class="grade-btn again">Study again <kbd>1</kbd></button>
+          <button type="button" id="fc-got" class="grade-btn got">Got it <kbd>2</kbd></button>
+        </div>
+        <p class="note">Cards you miss come back a few cards later. Questions from past Hot Seats are added automatically.</p>
+      </div>
+      <div id="fc-done" class="fc-done" hidden>
+        <h2>Deck complete</h2>
+        <p id="fc-score"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="fc-unmastered">Study the ones not mastered</button>
+          <button type="button" class="btn btn-outline" id="fc-restart">Start over</button>
         </div>
       </div>
+    </section>
+  </div>
+
+  <section data-panel="quiz" class="quiz" hidden aria-label="Quick quiz">
+    <div id="quiz-intro" class="quiz-card">
+      <h2>Quick quiz</h2>
+      <p class="muted">Ten multiple-choice questions. Right answers count toward cards mastered.</p>
+      <label class="quiz-pick">Topic <select id="quiz-topic"><option value="all">All topics</option></select></label>
+      <div><button type="button" class="btn btn-primary" id="quiz-start">Start quiz</button></div>
     </div>
-    <div class="study-done" id="study-done" hidden>
-      <h3 style="font-size: 22px">Deck complete</h3>
-      <p id="study-score"></p>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" id="study-missed">Review missed</button>
-        <button type="button" class="btn btn-outline" id="study-restart">Start over</button>
+    <div id="quiz-play" class="quiz-card" hidden>
+      <p id="quiz-num" class="muted"></p>
+      <div class="track"><span id="quiz-bar"></span></div>
+      <h2 id="quiz-q" class="quiz-q"></h2>
+      <div id="quiz-choices" class="choices"></div>
+      <div id="quiz-feedback" class="quiz-feedback" hidden>
+        <p><strong id="quiz-verdict"></strong> <a id="quiz-src" href="https://armypubs.army.mil/" target="_blank" rel="noopener"></a></p>
+        <button type="button" class="btn btn-dark" id="quiz-next">Next question</button>
+      </div>
+    </div>
+    <div id="quiz-end" class="quiz-card" hidden>
+      <p class="eyebrow">Your score</p>
+      <p id="quiz-score" class="quiz-score"></p>
+      <p id="quiz-msg" class="muted"></p>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="quiz-again">Another quiz</button><a class="btn btn-outline" href="#cards">Back to flashcards</a></div>
+    </div>
+  </section>
+
+  <section data-panel="library" class="library" hidden aria-labelledby="lib-title">
+    <div class="section-head"><h2 id="lib-title">Reg library</h2><p class="muted">The publications most board questions come from. Regs change, so the current version on <a href="https://armypubs.army.mil/">Army Pubs</a> always wins.</p></div>
+    <ul class="pub-grid">''' + ''.join(pub_tile(*p) for p in PUBS) + '''</ul>
+    <div class="lib-lower">
+      <div class="card">
+        <h3>Board-day checklist</h3>
+        <ul class="checklist">
+          <li>Uniform inspected the night before, measurements checked against DA PAM 670-1</li>
+          <li>Fresh haircut or grooming within standard</li>
+          <li>Practice reporting in and out of the board out loud</li>
+          <li>Know your chain of command and NCO support channel by name</li>
+          <li>Review your Soldier Talent Profile (STP) in IPPS-A so you can answer questions about your record</li>
+          <li>Arrive early, hydrated, and with a copy of any required documents</li>
+        </ul>
+      </div>
+      <div class="card share-card no-print">
+        <img class="qr" src="/assets/qr-board.svg" alt="QR code for this page" onerror="this.remove()">
+        <div class="body"><h3>Share this page</h3><p class="muted">Scan the code or send <span class="shortlink" data-shortlink="/board">/board</span>. Your unit's board may focus on different topics, so ask your first-line leader for the current board packet.</p><div><button class="btn btn-outline" onclick="window.print()">Print the library</button></div></div>
       </div>
     </div>
   </section>
-
-  <section class="level">
-    <h2>Publications to know</h2>
-    <ul class="res-list">
-      <li><strong>Army leadership</strong> <span class="tag">ADP 6-22</span><p>Leadership attributes and competencies, the Army Profession, and the Army Values.</p></li>
-      <li><strong>Counseling, coaching and mentoring</strong> <span class="tag">ATP 6-22.1</span><p>Types of counseling, the counseling process, and DA Form 4856.</p></li>
-      <li><strong>Training</strong> <span class="tag">ADP 7-0 · FM 7-0</span><p>How the Army trains and manages training.</p></li>
-      <li><strong>Holistic Health and Fitness (H2F)</strong> <span class="tag">FM 7-22</span><p>The five readiness domains and physical training.</p></li>
-      <li><strong>Drill and ceremonies</strong> <span class="tag">TC 3-21.5</span><p>Commands, positions, and formations.</p></li>
-      <li><strong>Wear and appearance</strong> <span class="tag">AR 670-1 · DA PAM 670-1</span><p>Uniform standards and grooming.</p></li>
-      <li><strong>Army command policy</strong> <span class="tag">AR 600-20</span><p>Chain of command, NCO support channel, and the open door policy.</p></li>
-      <li><strong>Promotions</strong> <span class="tag">AR 600-8-19</span><p>How enlisted promotions and boards work.</p></li>
-      <li><strong>The Army</strong> <span class="tag">ADP 1</span><p>The Army's mission, history and purpose.</p></li>
-    </ul>
-    <p class="note" style="margin-top: 12px">Search any publication number on <a href="https://armypubs.army.mil/">armypubs.army.mil</a>. Your unit's board may focus on different topics, so ask your first-line leader for the current board packet.</p>
-  </section>
-
-  <section class="level">
-    <h2>Board-day checklist</h2>
-    <div class="card">
-      <ul class="checklist">
-        <li>Uniform inspected the night before, measurements checked against DA PAM 670-1</li>
-        <li>Fresh haircut or grooming within standard</li>
-        <li>Practice reporting in and out of the board out loud</li>
-        <li>Know your chain of command and NCO support channel by name</li>
-        <li>Review your Soldier Talent Profile (STP) in IPPS-A so you can answer questions about your record</li>
-        <li>Arrive early, hydrated, and with a copy of any required documents</li>
-      </ul>
-    </div>
-  </section>
-  <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this page</button></p>
 </main>
 <script src="/board/cards.js"></script>
 <script src="/play/hotseat/questions.js"></script>
 <script src="/play/hotseat/schedule.js"></script>
 <script src="/board/study.js"></script>
+''', current='/board/')
+
+page('board/creeds/index.html', "Soldier's Creed, NCO Creed and Army Song | SSG Seale",
+ "The Soldier's Creed, the NCO Creed and the Army Song, with a memorize mode that hides words until you tap them.", board_band('Creeds and Army Song', 'creeds', stats=False) + '''
+<main class="wrap board-main">
+  <section class="creeds">
+    <div class="creed-tabs" role="tablist" aria-label="Pick a text">
+      <button type="button" role="tab" data-text="soldier">Soldier's Creed</button>
+      <button type="button" role="tab" data-text="nco">NCO Creed</button>
+      <button type="button" role="tab" data-text="song">Army Song</button>
+    </div>
+    <div class="creed-card">
+      <div class="creed-head">
+        <div><h2 id="cr-title"></h2><p id="cr-sub" class="creed-sub" hidden></p></div>
+        <div class="seg no-print" role="group" aria-label="Memorize mode">
+          <button type="button" data-mode="read">Read</button>
+          <button type="button" data-mode="blanks">Some blanks</button>
+          <button type="button" data-mode="first">First words</button>
+        </div>
+      </div>
+      <div id="cr-tools" class="creed-tools no-print" hidden>
+        <span class="muted" id="cr-tip"></span>
+        <span class="btn-row"><button type="button" class="btn btn-outline small" id="cr-newblanks">New blanks</button><button type="button" class="btn btn-outline small" id="cr-reveal">Reveal all</button><button type="button" class="btn btn-outline small" id="cr-hide">Hide again</button></span>
+      </div>
+      <p id="cr-note" class="note" hidden></p>
+      <div id="cr-body" class="creed-text"></div>
+      <p class="note creed-source">Source: <a id="cr-src" href="https://www.army.mil/values/" target="_blank" rel="noopener"></a></p>
+    </div>
+  </section>
+</main>
+<script src="/board/creeds/texts.js"></script>
+<script src="/board/creeds/creeds.js"></script>
 ''', current='/board/')
 
 # ---------- Cyber ----------

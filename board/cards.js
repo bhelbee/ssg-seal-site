@@ -1,15 +1,15 @@
 // Board study cards. Each card: topic, question, answer, source publication.
 // Keep answers short and tied to a current publication. Add cards by adding rows.
 window.BOARD_TOPICS = [
-  { id: 'leadership', name: 'Leadership', pub: 'ADP 6-22' },
-  { id: 'counseling', name: 'Counseling', pub: 'ATP 6-22.1' },
-  { id: 'training', name: 'Training', pub: 'FM 7-0' },
-  { id: 'h2f', name: 'H2F', pub: 'FM 7-22' },
-  { id: 'drill', name: 'Drill and ceremonies', pub: 'TC 3-21.5' },
-  { id: 'uniform', name: 'Wear and appearance', pub: 'AR 670-1' },
-  { id: 'command', name: 'Command policy', pub: 'AR 600-20' },
-  { id: 'promotions', name: 'Promotions', pub: 'AR 600-8-19' },
-  { id: 'army', name: 'The Army and creeds', pub: 'ADP 1' }
+  { id: 'leadership', abbr: 'LD', name: 'Leadership', pub: 'ADP 6-22' },
+  { id: 'counseling', abbr: 'CO', name: 'Counseling', pub: 'ATP 6-22.1' },
+  { id: 'training', abbr: 'TR', name: 'Training', pub: 'FM 7-0' },
+  { id: 'h2f', abbr: 'H2', name: 'H2F', pub: 'FM 7-22' },
+  { id: 'drill', abbr: 'DC', name: 'Drill and ceremonies', pub: 'TC 3-21.5' },
+  { id: 'uniform', abbr: 'WA', name: 'Wear and appearance', pub: 'AR 670-1' },
+  { id: 'command', abbr: 'CP', name: 'Command policy', pub: 'AR 600-20' },
+  { id: 'promotions', abbr: 'PR', name: 'Promotions', pub: 'AR 600-8-19' },
+  { id: 'army', abbr: 'AR', name: 'The Army and creeds', pub: 'ADP 1' }
 ];
 
 window.BOARD_CARDS = [
