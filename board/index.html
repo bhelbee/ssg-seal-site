@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Board prep | SSG Seale</title>
-<meta name="description" content="Board study topics linked to the official Army publications, plus a board-day checklist.">
+<meta name="description" content="Board study flashcards by topic, each answer tied to its regulation on Army Pubs, plus a board-day checklist.">
 <meta property="og:title" content="Board prep | SSG Seale">
-<meta property="og:description" content="Board study topics linked to the official Army publications, plus a board-day checklist.">
+<meta property="og:description" content="Board study flashcards by topic, each answer tied to its regulation on Army Pubs, plus a board-day checklist.">
 <meta property="og:image" content="/assets/ssg-seale-badge.png">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
@@ -25,27 +25,59 @@
 <main class="wrap" style="gap: 40px">
   <div class="page-head">
     <div style="max-width: 620px">
-      <p class="eyebrow">Resource list</p>
+      <p class="eyebrow">Study tool</p>
       <h1>Board prep</h1>
-      <p class="muted">Study by topic. Each topic names the publication boards usually draw from. Publications get updated, so always study the current version on the <a href="https://armypubs.army.mil/">Army Publishing Directorate</a> site.</p>
+      <p class="muted">Pick a topic, quiz yourself, and check every answer against its source on <a href="https://armypubs.army.mil/">Army Pubs</a>. Regs change, so the current version on Army Pubs always wins.</p>
     </div>
     <div class="qr-block no-print"><img src="/assets/qr-board.svg" alt="QR code for this page" onerror="this.parentNode.remove()"><div>Scan to share</div></div>
   </div>
+
+  <section class="study no-print" aria-labelledby="study-title">
+    <div><h2 id="study-title">Flashcards</h2><p class="muted">Read the question, answer out loud like you're in front of the board, then check yourself.</p></div>
+    <div class="chips" id="study-topics" role="group" aria-label="Topics"></div>
+    <div class="study-track" aria-hidden="true"><span id="study-bar"></span></div>
+    <p id="study-progress" class="muted" aria-live="polite"></p>
+    <div class="flashcard" id="study-card">
+      <span class="topic" id="study-topic"></span>
+      <p class="q" id="study-q"></p>
+      <div id="study-answer" hidden>
+        <p class="a" id="study-a"></p>
+        <p class="src">Source: <a id="study-src" href="https://armypubs.army.mil/" target="_blank" rel="noopener"></a></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="study-reveal">Show answer</button>
+        <div id="study-grade" hidden style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button type="button" class="btn btn-primary" id="study-got">Got it</button>
+          <button type="button" class="btn btn-outline" id="study-again">Study again</button>
+        </div>
+      </div>
+    </div>
+    <div class="study-done" id="study-done" hidden>
+      <h3 style="font-size: 22px">Deck complete</h3>
+      <p id="study-score"></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="study-missed">Review missed</button>
+        <button type="button" class="btn btn-outline" id="study-restart">Start over</button>
+      </div>
+    </div>
+  </section>
+
   <section class="level">
-    <h2>Study topics</h2>
+    <h2>Publications to know</h2>
     <ul class="res-list">
       <li><strong>Army leadership</strong> <span class="tag">ADP 6-22</span><p>Leadership attributes and competencies, the Army Profession, and the Army Values.</p></li>
-      <li><strong>Counseling</strong> <span class="tag">ATP 6-22.1</span><p>Types of counseling, the counseling process, and the DA Form 4856.</p></li>
-      <li><strong>Training</strong> <span class="tag">ADP 7-0 · FM 7-0</span><p>How the Army trains, the training management cycle, and training meetings.</p></li>
-      <li><strong>Holistic Health and Fitness (H2F)</strong> <span class="tag">FM 7-22</span><p>The five readiness domains and the Army Combat Fitness Test.</p></li>
+      <li><strong>Counseling, coaching and mentoring</strong> <span class="tag">ATP 6-22.1</span><p>Types of counseling, the counseling process, and DA Form 4856.</p></li>
+      <li><strong>Training</strong> <span class="tag">ADP 7-0 · FM 7-0</span><p>How the Army trains and manages training.</p></li>
+      <li><strong>Holistic Health and Fitness (H2F)</strong> <span class="tag">FM 7-22</span><p>The five readiness domains and physical training.</p></li>
       <li><strong>Drill and ceremonies</strong> <span class="tag">TC 3-21.5</span><p>Commands, positions, and formations.</p></li>
       <li><strong>Wear and appearance</strong> <span class="tag">AR 670-1 · DA PAM 670-1</span><p>Uniform standards and grooming.</p></li>
-      <li><strong>Army command policy</strong> <span class="tag">AR 600-20</span><p>Chain of command, NCO support channel, SHARP and EO.</p></li>
+      <li><strong>Army command policy</strong> <span class="tag">AR 600-20</span><p>Chain of command, NCO support channel, and the open door policy.</p></li>
       <li><strong>Promotions</strong> <span class="tag">AR 600-8-19</span><p>How enlisted promotions and boards work.</p></li>
-      <li><strong>The Army and operations</strong> <span class="tag">ADP 1 · FM 3-0</span><p>The Army's mission, history and how it fights.</p></li>
+      <li><strong>The Army</strong> <span class="tag">ADP 1</span><p>The Army's mission, history and purpose.</p></li>
     </ul>
-    <p class="note" style="margin-top: 12px">Your unit's board may focus on different topics. Ask your sponsor or first-line leader for the current board packet.</p>
+    <p class="note" style="margin-top: 12px">Search any publication number on <a href="https://armypubs.army.mil/">armypubs.army.mil</a>. Your unit's board may focus on different topics, so ask your first-line leader for the current board packet.</p>
   </section>
+
   <section class="level">
     <h2>Board-day checklist</h2>
     <div class="card">
@@ -54,17 +86,15 @@
         <li>Fresh haircut or grooming within standard</li>
         <li>Practice reporting in and out of the board out loud</li>
         <li>Know your chain of command and NCO support channel by name</li>
-        <li>Review your own records (ERB/SRB) so you can answer questions about them</li>
+        <li>Review your Soldier Talent Profile (STP) in IPPS-A so you can answer questions about your record</li>
         <li>Arrive early, hydrated, and with a copy of any required documents</li>
       </ul>
     </div>
   </section>
-  <section class="level no-print">
-    <h2>Practice</h2>
-    <div class="card"><p><strong>Hot Seat</strong>, a timed board-question game, is coming soon. Until then, try today's <a href="/play/bridge/">Bridge puzzle</a>.</p></div>
-  </section>
-  <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
+  <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this page</button></p>
 </main>
+<script src="/board/cards.js"></script>
+<script src="/board/study.js"></script>
 
 <footer class="site-footer">
   <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/">Suggest a link</a></div>

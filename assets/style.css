@@ -105,3 +105,21 @@ main.wrap { display: flex; flex-direction: column; gap: 64px; padding-bottom: 64
 @media (max-width: 560px) {
   .share-card { flex-direction: column; }
 }
+
+/* Board study tool */
+.study { background: var(--navy); color: #FAF8F4; border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.study h2 { font-size: 26px; }
+.study .muted { color: #CFD2DA; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 14px; font-weight: 500; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #4A5163; background: transparent; color: #FAF8F4; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+.study-track { height: 6px; background: #2A3040; border-radius: 3px; overflow: hidden; }
+.study-track span { display: block; height: 100%; width: 0; background: var(--coral); transition: width .2s; }
+.flashcard { background: #FAF8F4; color: var(--ink); border-radius: 14px; padding: 24px; min-height: 220px; display: flex; flex-direction: column; gap: 14px; }
+.flashcard .topic { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.flashcard .q { font-family: var(--display); font-size: 22px; line-height: 1.25; font-weight: 600; }
+.flashcard .a { font-size: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.flashcard .src { font-size: 14px; }
+.flashcard .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+.study [hidden] { display: none !important; }
+.study-done { background: #FAF8F4; color: var(--ink); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
