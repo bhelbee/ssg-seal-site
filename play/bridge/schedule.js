@@ -1,0 +1,17 @@
+// Bridge daily schedule: "YYYY-MM-DD": five [left, answer, right] rows (2 easy, 2 medium, 1 hard).
+// Dates are US Eastern. Days not listed fall back to the bank in bridges.js.
+// Only ever ADD future dates; never edit today or past days (players may be mid-puzzle).
+// Check with: node tools/check-puzzles.js
+window.BRIDGE_SCHEDULE = {
+  "2026-12-17": [["MILK", "SHAKE", "UP"], ["MOON", "WALK", "WAY"], ["NUT", "CRACKER", "JACK"], ["SUIT", "CASE", "LOAD"], ["CROW", "BAR", "TENDER"]],
+  "2026-12-18": [["EYE", "BALL", "GAME"], ["SEA", "SIDE", "WALK"], ["TOOTH", "PASTE", "BOARD"], ["HEAD", "LAMP", "POST"], ["WAIST", "BAND", "WIDTH"]],
+  "2026-12-19": [["BIRTH", "DAY", "DREAM"], ["PEA", "NUT", "SHELL"], ["COPY", "CAT", "WALK"], ["BAR", "CODE", "BOOK"], ["HAND", "CUFF", "LINK"]],
+  "2026-12-20": [["LIP", "STICK", "MAN"], ["BUTTER", "CUP", "BOARD"], ["PIN", "WHEEL", "CHAIR"], ["MOTOR", "HOME", "LAND"], ["SWEET", "BREAD", "WINNER"]],
+  "2026-12-21": [["SKY", "LINE", "MAN"], ["HAIR", "CUT", "OUT"], ["SAFE", "GUARD", "HOUSE"], ["TRADE", "MARK", "DOWN"], ["FOX", "GLOVE", "BOX"]],
+  "2026-12-22": [["GRAPE", "FRUIT", "CAKE"], ["FISH", "HOOK", "UP"], ["BULL", "FROG", "MAN"], ["FLAG", "SHIP", "MATE"], ["TURN", "COAT", "TAIL"]],
+  "2026-12-23": [["TOOTH", "PICK", "AXE"], ["WINE", "GLASS", "HOUSE"], ["OVER", "LOOK", "OUT"], ["HONEY", "COMB", "OVER"], ["BLUE", "GRASS", "HOPPER"]],
+  "2026-12-24": [["RAIL", "ROAD", "SIDE"], ["PIG", "TAIL", "GATE"], ["QUICK", "SAND", "STORM"], ["CORK", "SCREW", "BALL"], ["DOG", "EAR", "MARK"]],
+  "2026-12-25": [["HONEY", "BEE", "LINE"], ["PAD", "LOCK", "SMITH"], ["SLING", "SHOT", "GUN"], ["WILD", "LIFE", "STYLE"], ["SPEAR", "HEAD", "STRONG"]],
+  "2026-12-26": [["TEA", "SPOON", "FEED"], ["CHECK", "POINT", "LESS"], ["PITCH", "FORK", "LIFT"], ["STAR", "DUST", "PAN"], ["PINE", "APPLE", "JACK"]],
+  "2026-12-27": [["BIRD", "HOUSE", "PLANT"], ["BOOK", "STORE", "ROOM"], ["SHOE", "STRING", "BEAN"], ["LADY", "BUG", "BEAR"], ["WALL", "FLOWER", "BED"]]
+};

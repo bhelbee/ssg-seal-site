@@ -38,6 +38,9 @@
     return order.slice(slot * count, slot * count + count).map(function (i) { return list[i]; });
   }
   function puzzlesFor(iso) {
+    // Hand-picked puzzles for this date win; otherwise draw from the bank.
+    var planned = window.BRIDGE_SCHEDULE && window.BRIDGE_SCHEDULE[iso];
+    if (planned && planned.length === 5) return planned;
     var d = dayNumber(iso);
     return pickFrom(BANK[1], d, 2, 1).concat(pickFrom(BANK[2], d, 2, 2), pickFrom(BANK[3], d, 1, 3));
   }
