@@ -1,7 +1,26 @@
 // Board study tool: flashcards by topic, self-graded, with sources on Army Pubs.
 (function () {
   'use strict';
-  var TOPICS = window.BOARD_TOPICS, CARDS = window.BOARD_CARDS;
+  var TOPICS = window.BOARD_TOPICS, CARDS = window.BOARD_CARDS.slice();
+
+  // Add questions from past Hot Seats (and today's, once it's been played).
+  (function addHotSeat() {
+    var bank = window.HOTSEAT_BANK || [], sched = window.HOTSEAT_SCHEDULE || {};
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    var playedToday = false;
+    try { var hs = JSON.parse(localStorage.getItem('ssgseale.hotseat.v1')) || {}; playedToday = hs.date === today && hs.done; } catch (e) {}
+    var byId = {}; bank.forEach(function (q) { byId[q.id] = q; });
+    var seen = {}; CARDS.forEach(function (c) { seen[c.q] = true; });
+    Object.keys(sched).sort().forEach(function (d) {
+      if (d > today || (d === today && !playedToday)) return;
+      sched[d].forEach(function (id) {
+        var q = byId[id];
+        if (!q || seen[q.q]) return;
+        seen[q.q] = true;
+        CARDS.push({ t: q.t, q: q.q, a: q.choices[q.answer], pub: q.pub, hotseat: true });
+      });
+    });
+  })();
   var $ = function (id) { return document.getElementById(id); };
   var state = { topic: 'all', deck: [], i: 0, got: 0, missed: [], shown: false };
 

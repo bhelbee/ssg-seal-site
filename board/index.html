@@ -18,7 +18,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
-    <nav class="site-nav" aria-label="Main"><a href="/board/" aria-current="page">Board prep</a><a href="/cyber/">Cyber</a><a href="/#play">Daily puzzles</a><a href="/about/">About</a></nav>
+    <nav class="site-nav" aria-label="Main"><a href="/board/" aria-current="page">Board prep</a><a href="/cyber/">Cyber</a><a href="/#play">Daily puzzles</a><a href="/about/">Contact</a></nav>
   </div>
 </header>
 
@@ -33,7 +33,7 @@
   </div>
 
   <section class="study no-print" aria-labelledby="study-title">
-    <div><h2 id="study-title">Flashcards</h2><p class="muted">Read the question, answer out loud like you're in front of the board, then check yourself.</p></div>
+    <div><h2 id="study-title">Flashcards</h2><p class="muted">Read the question, answer out loud like you're in front of the board, then check yourself. Questions from past Hot Seats are added automatically.</p></div>
     <div class="chips" id="study-topics" role="group" aria-label="Topics"></div>
     <div class="study-track" aria-hidden="true"><span id="study-bar"></span></div>
     <p id="study-progress" class="muted" aria-live="polite"></p>
@@ -94,10 +94,13 @@
   <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this page</button></p>
 </main>
 <script src="/board/cards.js"></script>
+<script src="/play/hotseat/questions.js"></script>
+<script src="/play/hotseat/schedule.js"></script>
 <script src="/board/study.js"></script>
 
 <footer class="site-footer">
-  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/">Suggest a link</a></div>
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
 </footer>
+<script src="/assets/contact.js"></script>
 </body>
 </html>

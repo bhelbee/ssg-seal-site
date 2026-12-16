@@ -45,3 +45,26 @@ body { background: #1F2430; color: #FAF8F4; }
 #finished h2 { font-size: 28px; }
 #finished p { color: #CFD2DA; }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+/* Hot Seat (shares the Bridge page style) */
+.hs-panel { display: flex; flex-direction: column; gap: 16px; }
+.hs-panel[hidden] { display: none; }
+#hs-start, #hs-end { align-items: center; text-align: center; }
+.hs-dots span.right { background: #8FC79A; }
+.hs-dots span.wrong { background: #E9A38F; }
+.hs-meta { display: flex; justify-content: space-between; color: #CFD2DA; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hs-track { height: 6px; background: #2A3040; border-radius: 3px; overflow: hidden; }
+.hs-track span { display: block; height: 100%; width: 100%; background: #E9A38F; transition: width 1s linear; }
+.hs-q { font-family: var(--display); font-size: 22px; line-height: 1.3; font-weight: 600; }
+.hs-choices { display: flex; flex-direction: column; gap: 10px; }
+.choice { font: inherit; text-align: left; min-height: 52px; padding: 12px 16px; border-radius: 10px; border: 1.5px solid #4A5163; background: #2A3040; color: #FAF8F4; cursor: pointer; }
+.choice:hover:not(:disabled) { border-color: #E9A38F; }
+.choice:disabled { cursor: default; opacity: .75; }
+.choice.correct { opacity: 1; border-color: #8FC79A; background: #2F4A38; }
+.choice.incorrect { opacity: 1; border-color: #E9A38F; background: #4A2F2A; }
+.hs-feedback { background: #2A3040; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.hs-feedback[hidden] { display: none; }
+.hs-verdict { font-weight: 700; color: #E9A38F; }
+.hs-src a { color: #E9A38F; }
+.hs-score { font-family: var(--display); font-size: 56px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .hs-track span { transition: none; } }

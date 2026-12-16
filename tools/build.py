@@ -2,7 +2,7 @@ import os, sys
 ROOT = sys.argv[1]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">'
 def page(path, title, desc, body, current=None, extra_head=''):
-    nav = [('/board/','Board prep'),('/cyber/','Cyber'),('/#play','Daily puzzles'),('/about/','About')]
+    nav = [('/board/','Board prep'),('/cyber/','Cyber'),('/#play','Daily puzzles'),('/about/','Contact')]
     navhtml = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h==current else '') + f'>{t}</a>' for h,t in nav)
     html = f'''<!doctype html>
 <html lang="en">
@@ -29,8 +29,9 @@ def page(path, title, desc, body, current=None, extra_head=''):
 </header>
 {body}
 <footer class="site-footer">
-  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/">Suggest a link</a></div>
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
 </footer>
+<script src="/assets/contact.js"></script>
 </body>
 </html>
 '''
@@ -53,7 +54,7 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
     <ol class="steps">
       <li><b class="n">1</b><span><strong>Resource lists</strong> for board prep and cyber, each with a short link</span></li>
       <li><b class="n">2</b><span><strong>Daily puzzles</strong> that reset every morning</span></li>
-      <li><b class="n">3</b><span><strong>Hot Seat</strong> to practice board questions against the clock (coming soon)</span></li>
+      <li><b class="n">3</b><span><strong>Hot Seat</strong> to practice board questions against the clock</span></li>
     </ol>
     <div class="btn-row">
       <a class="btn btn-primary" href="#links">Get the resources</a>
@@ -102,13 +103,13 @@ page('index.html', 'SSG Seale | Board prep, cyber training and daily puzzles',
       <div class="card">
         <h3>Hot Seat</h3>
         <p class="muted">Board study: five questions, 30 seconds each, with the source for every answer.</p>
-        <span class="soon push">Coming soon</span>
+        <a class="btn btn-outline push" style="align-self: flex-start" href="/play/hotseat/">Take the Hot Seat</a>
       </div>
     </div>
   </section>
   <section class="callout">
     <div><h2 style="font-size: 24px">Know a resource I should add?</h2><p class="muted">Send it my way.</p></div>
-    <a class="btn btn-dark" href="/about/">Suggest a link</a>
+    <a class="btn btn-dark" href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a>
   </section>
 </main>
 <script>
@@ -133,7 +134,7 @@ page('board/index.html', 'Board prep | SSG Seale',
   </div>
 
   <section class="study no-print" aria-labelledby="study-title">
-    <div><h2 id="study-title">Flashcards</h2><p class="muted">Read the question, answer out loud like you're in front of the board, then check yourself.</p></div>
+    <div><h2 id="study-title">Flashcards</h2><p class="muted">Read the question, answer out loud like you're in front of the board, then check yourself. Questions from past Hot Seats are added automatically.</p></div>
     <div class="chips" id="study-topics" role="group" aria-label="Topics"></div>
     <div class="study-track" aria-hidden="true"><span id="study-bar"></span></div>
     <p id="study-progress" class="muted" aria-live="polite"></p>
@@ -194,6 +195,8 @@ page('board/index.html', 'Board prep | SSG Seale',
   <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this page</button></p>
 </main>
 <script src="/board/cards.js"></script>
+<script src="/play/hotseat/questions.js"></script>
+<script src="/play/hotseat/schedule.js"></script>
 <script src="/board/study.js"></script>
 ''', current='/board/')
 
@@ -240,18 +243,12 @@ page('cyber/index.html', 'Getting into cyber | SSG Seale',
 ''', current='/cyber/')
 
 # ---------- About ----------
-page('about/index.html', 'About | SSG Seale', 'About this site and how to suggest a resource.', '''
-<main class="wrap" style="gap: 32px; max-width: 760px; padding-top: 24px">
-  <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
-    <img src="/assets/ssg-seale-badge.svg" alt="SSG Seale badge" width="140" height="140">
-    <div style="flex: 1 1 300px"><p class="eyebrow">About</p><h1 style="font-size: 40px">Why this site exists</h1></div>
-  </div>
-  <p style="font-size: 18px">I'm Shelby. Soldiers often ask me where to start studying for a board or how to break into cyber. This site keeps the answers in one place, with short links I can hand out. The daily puzzles are just for fun.</p>
-  <div class="card">
-    <h2 style="font-size: 22px">Suggest a resource</h2>
-    <p class="muted">Know a great free course, lab or study guide? Tell me in person or reach out through your chain, and I'll add it.</p>
-  </div>
-  <p class="note">This is a personal site. It is not an official U.S. Army website, and it doesn't collect any personal information. Puzzle streaks are saved only on your own device.</p>
+page('about/index.html', 'Contact | SSG Seale', 'Get in touch with Shelby.', '''
+<main class="wrap" style="gap: 24px; max-width: 640px; padding-top: 32px; align-items: center; text-align: center">
+  <img src="/assets/ssg-seale-badge.svg" alt="SSG Seale badge" width="160" height="160">
+  <h1 style="font-size: 40px">Get in touch</h1>
+  <p class="muted">Questions, or a resource I should add? Send me a note.</p>
+  <a class="btn btn-primary" href="/about/" data-contact="Hello from ssgseale.com">Contact me</a>
 </main>
 ''', current='/about/')
 
@@ -298,5 +295,38 @@ page('play/bridge/index.html', 'Bridge | Daily word puzzle | SSG Seale',
 </main>
 <script src="/play/bridge/bridges.js"></script>
 <script src="/play/bridge/bridge.js"></script>
+''', current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css">')
+page('play/hotseat/index.html', 'Hot Seat | Daily board questions | SSG Seale',
+ 'Five board questions a day, 30 seconds each, with the regulation behind every answer.', '''
+<main class="bridge-wrap">
+  <div class="bridge-top"><h1>Hot Seat</h1><p id="hs-date" class="bridge-date"></p></div>
+  <div id="hs-dots" class="dots hs-dots" aria-hidden="true"></div>
+  <section id="hs-start" class="hs-panel">
+    <p class="bridge-help">Five board questions. 30 seconds each. Answer like the board is watching.</p>
+    <button type="button" id="hs-begin" class="btn btn-coral">Take the seat</button>
+  </section>
+  <section id="hs-play" class="hs-panel" hidden>
+    <div class="hs-meta"><span>Question <span id="hs-num">1</span> of 5</span><span id="hs-time">0:30</span></div>
+    <div class="hs-track" aria-hidden="true"><span id="hs-timebar"></span></div>
+    <p id="hs-q" class="hs-q"></p>
+    <div id="hs-choices" class="hs-choices"></div>
+    <div id="hs-feedback" class="hs-feedback" hidden aria-live="polite">
+      <p id="hs-verdict" class="hs-verdict"></p>
+      <p id="hs-answer"></p>
+      <p class="hs-src">Source: <a id="hs-src" href="https://armypubs.army.mil/" target="_blank" rel="noopener"></a></p>
+      <button type="button" id="hs-next" class="btn btn-coral">Next question</button>
+    </div>
+  </section>
+  <section id="hs-end" class="hs-panel" hidden>
+    <p class="bridge-label">Today's score</p>
+    <p id="hs-score" class="hs-score"></p>
+    <p id="hs-summary" class="bridge-help"></p>
+    <div class="bridge-buttons"><button type="button" id="hs-share" class="btn btn-coral">Share result</button><a class="btn btn-outline-light" href="/board/">Study flashcards</a></div>
+  </section>
+  <details class="how"><summary>How it works</summary><p>Everyone gets the same five questions each day. Each answer cites the publication it comes from. Regs change, so the current version on Army Pubs always wins. Past questions join the Board prep flashcards.</p></details>
+</main>
+<script src="/play/hotseat/questions.js"></script>
+<script src="/play/hotseat/schedule.js"></script>
+<script src="/play/hotseat/hotseat.js"></script>
 ''', current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css">')
 print('built')

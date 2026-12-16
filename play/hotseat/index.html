@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Seat | Daily board questions | SSG Seale</title>
+<meta name="description" content="Five board questions a day, 30 seconds each, with the regulation behind every answer.">
+<meta property="og:title" content="Hot Seat | Daily board questions | SSG Seale">
+<meta property="og:description" content="Five board questions a day, 30 seconds each, with the regulation behind every answer.">
+<meta property="og:image" content="/assets/ssg-seale-badge.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/play/bridge/bridge.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
+    <nav class="site-nav" aria-label="Main"><a href="/board/">Board prep</a><a href="/cyber/">Cyber</a><a href="/#play" aria-current="page">Daily puzzles</a><a href="/about/">Contact</a></nav>
+  </div>
+</header>
+
+<main class="bridge-wrap">
+  <div class="bridge-top"><h1>Hot Seat</h1><p id="hs-date" class="bridge-date"></p></div>
+  <div id="hs-dots" class="dots hs-dots" aria-hidden="true"></div>
+  <section id="hs-start" class="hs-panel">
+    <p class="bridge-help">Five board questions. 30 seconds each. Answer like the board is watching.</p>
+    <button type="button" id="hs-begin" class="btn btn-coral">Take the seat</button>
+  </section>
+  <section id="hs-play" class="hs-panel" hidden>
+    <div class="hs-meta"><span>Question <span id="hs-num">1</span> of 5</span><span id="hs-time">0:30</span></div>
+    <div class="hs-track" aria-hidden="true"><span id="hs-timebar"></span></div>
+    <p id="hs-q" class="hs-q"></p>
+    <div id="hs-choices" class="hs-choices"></div>
+    <div id="hs-feedback" class="hs-feedback" hidden aria-live="polite">
+      <p id="hs-verdict" class="hs-verdict"></p>
+      <p id="hs-answer"></p>
+      <p class="hs-src">Source: <a id="hs-src" href="https://armypubs.army.mil/" target="_blank" rel="noopener"></a></p>
+      <button type="button" id="hs-next" class="btn btn-coral">Next question</button>
+    </div>
+  </section>
+  <section id="hs-end" class="hs-panel" hidden>
+    <p class="bridge-label">Today's score</p>
+    <p id="hs-score" class="hs-score"></p>
+    <p id="hs-summary" class="bridge-help"></p>
+    <div class="bridge-buttons"><button type="button" id="hs-share" class="btn btn-coral">Share result</button><a class="btn btn-outline-light" href="/board/">Study flashcards</a></div>
+  </section>
+  <details class="how"><summary>How it works</summary><p>Everyone gets the same five questions each day. Each answer cites the publication it comes from. Regs change, so the current version on Army Pubs always wins. Past questions join the Board prep flashcards.</p></details>
+</main>
+<script src="/play/hotseat/questions.js"></script>
+<script src="/play/hotseat/schedule.js"></script>
+<script src="/play/hotseat/hotseat.js"></script>
+
+<footer class="site-footer">
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
+</footer>
+<script src="/assets/contact.js"></script>
+</body>
+</html>
