@@ -12,8 +12,8 @@ def add_jump_links(body):
     nav = '  <nav class="jump no-print" aria-label="Jump to section">' + ''.join(links) + '</nav>\n'
     return body.replace('  <section class="level"', nav + '  <section class="level"', 1)
 
-def page(path, title, desc, body, current=None, extra_head=''):
-    nav = [('/board/','Board prep'),('/nco/','NCO'),('/cyber/','Cyber'),('/#play','Puzzles'),('/about/','Contact')]
+def page(path, title, desc, body, current=None, extra_head='', og_image='/assets/og-card.png', og_type='website'):
+    nav = [('/board/','Board prep'),('/nco/','NCO'),('/cyber/','Cyber'),('/journal/','Journal'),('/#play','Puzzles'),('/about/','Contact')]
     navhtml = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h==current else '') + f'>{t}</a>' for h,t in nav)
     url = 'https://ssgseale.com/' + (path[:-len('index.html')] if path.endswith('index.html') else path)
     if path in ('cyber/index.html', 'nco/index.html'):
@@ -29,10 +29,10 @@ def page(path, title, desc, body, current=None, extra_head=''):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="SSG Seale">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://ssgseale.com/assets/og-card.png">
+<meta property="og:image" content="https://ssgseale.com{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SSG Seale badge: a seal in a beret, with the words Board prep, NCO and cyber resources, plus daily puzzles">
@@ -597,4 +597,5 @@ page('card/index.html', 'Printable handout | SSG Seale',
   <p class="note no-print">Tip: in the print dialog, set margins to "Default" and scale to 100%. Each QR code opens the matching list.</p>
 </main>
 ''', current=None)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'journal.py')).read())
 print('built')

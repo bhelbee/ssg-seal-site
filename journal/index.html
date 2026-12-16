@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaders Journal | SSG Seale</title>
+<meta name="description" content="Short articles on leadership, counseling, training and Army life.">
+<meta property="og:title" content="Leaders Journal | SSG Seale">
+<meta property="og:description" content="Short articles on leadership, counseling, training and Army life.">
+<link rel="canonical" href="https://ssgseale.com/journal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SSG Seale">
+<meta property="og:url" content="https://ssgseale.com/journal/">
+<meta property="og:image" content="https://ssgseale.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSG Seale badge: a seal in a beret, with the words Board prep, NCO and cyber resources, plus daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2430">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Leaders Journal" href="/journal/feed.xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/ssg-seale-plain.svg" alt="" width="40" height="40">SSG Seale</a>
+    <nav class="site-nav" aria-label="Main"><a href="/board/">Board prep</a><a href="/nco/">NCO</a><a href="/cyber/">Cyber</a><a href="/journal/" aria-current="page">Journal</a><a href="/#play">Puzzles</a><a href="/about/">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap j-main">
+  <div class="j-head">
+    <img src="/assets/ssg-seale-badge-600.png" alt="" width="96" height="96">
+    <div><p class="eyebrow">Leaders Journal</p><h1>Notes on leading Soldiers</h1><p class="muted">Short articles on leadership, counseling, training and Army life. New posts when I have something worth saying.</p></div>
+  </div>
+<div class="j-empty"><h2>First article coming soon</h2><p class="muted">Check back shortly, or follow along with the <a href="/journal/feed.xml">RSS feed</a>.</p></div>
+  <p class="note"><a href="/journal/feed.xml">RSS feed</a> · Follow new articles in any feed reader.</p>
+</main>
+<script>
+document.querySelectorAll('.j-tags button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = b.getAttribute('data-filter');
+    document.querySelectorAll('.j-tags button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('[data-tag]').forEach(function (a) { a.hidden = f !== 'all' && a.getAttribute('data-tag') !== f; });
+  });
+});
+</script>
+
+<footer class="site-footer">
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.<br><small class="privacy">This site counts visits with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>: no cookies, no tracking across sites, and no personal information collected.</small></span><a href="/about/" data-contact="Resource suggestion for ssgseale.com">Suggest a link</a></div>
+</footer>
+<script src="/assets/contact.js"></script>
+<script data-goatcounter="https://bhelbee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
