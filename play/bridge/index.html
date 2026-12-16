@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge | Daily word puzzle | SSG Seal</title>
+<meta name="description" content="Find the one word that links two others. Five new bridges every day.">
+<meta property="og:title" content="Bridge | Daily word puzzle | SSG Seal">
+<meta property="og:description" content="Find the one word that links two others. Five new bridges every day.">
+<meta property="og:image" content="/assets/ssg-seal-badge.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/play/bridge/bridge.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/ssg-seal-plain.svg" alt="" width="40" height="40">SSG Seal</a>
+    <nav class="site-nav" aria-label="Main"><a href="/board/">Board prep</a><a href="/cyber/">Cyber</a><a href="/#play" aria-current="page">Daily puzzles</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+
+<main class="bridge-wrap">
+  <div class="bridge-top">
+    <h1>Bridge</h1>
+    <p id="bridge-date" class="bridge-date"></p>
+  </div>
+  <div id="dots" class="dots" aria-hidden="true"></div>
+  <p id="progress" class="sr-only" aria-live="polite"></p>
+  <section id="playing">
+    <p class="bridge-help">Bridge <span id="num">1</span> of 5. Find the word that fits both.</p>
+    <div class="bridge-board">
+      <span class="word" id="left"></span>
+      <span class="slot" id="slot" aria-label="Hidden word"></span>
+      <span class="word" id="right"></span>
+    </div>
+    <p id="msg" class="bridge-msg" aria-live="polite"></p>
+    <form id="guess-form" class="bridge-form" autocomplete="off">
+      <label for="guess">Your answer (<span id="len"></span> letters)</label>
+      <input id="guess" name="guess" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="12">
+      <div class="bridge-buttons">
+        <button type="button" id="hint" class="btn btn-outline-light">Hint</button>
+        <button type="submit" class="btn btn-coral">Check</button>
+      </div>
+    </form>
+  </section>
+  <section id="finished" hidden>
+    <h2>All five bridges built</h2>
+    <p id="summary"></p>
+    <button id="share" class="btn btn-coral">Share result</button>
+  </section>
+  <section class="solved">
+    <p class="bridge-label">Solved today</p>
+    <ol id="solved-list"></ol>
+  </section>
+  <details class="how">
+    <summary>How to play</summary>
+    <p>Each bridge has a word on each side. Find the one word that makes a new word or phrase with both: SUN + LIGHT and LIGHT + HOUSE make sunlight and lighthouse. A hint reveals one letter. Everyone gets the same five bridges each day.</p>
+  </details>
+</main>
+<script src="/play/bridge/bridges.js"></script>
+<script src="/play/bridge/bridge.js"></script>
+
+<footer class="site-footer">
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/">Suggest a link</a></div>
+</footer>
+</body>
+</html>

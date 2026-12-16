@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSG Seal | Board prep, cyber training and daily puzzles</title>
+<meta name="description" content="Board prep and cyber training resource lists, plus a quick daily puzzle. Run by Shelby.">
+<meta property="og:title" content="SSG Seal | Board prep, cyber training and daily puzzles">
+<meta property="og:description" content="Board prep and cyber training resource lists, plus a quick daily puzzle. Run by Shelby.">
+<meta property="og:image" content="/assets/ssg-seal-badge.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/ssg-seal-plain.svg" alt="" width="40" height="40">SSG Seal</a>
+    <nav class="site-nav" aria-label="Main"><a href="/board/">Board prep</a><a href="/cyber/">Cyber</a><a href="/#play">Daily puzzles</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <figure>
+    <img src="/assets/ssg-seal-badge.svg" alt="SSG Seal, the site mascot: a proud seal in profile wearing a beret with staff sergeant rank" width="300" height="300">
+    <figcaption>SSG Seal, site mascot</figcaption>
+  </figure>
+  <div class="hero-copy">
+    <p class="eyebrow">SSG Seal reporting</p>
+    <h1>Board prep, cyber training and a daily puzzle, all in one place.</h1>
+    <p class="lede">This is Shelby's site. If you asked for help studying or getting into cyber, the list you need is below. Save the link, share it, and come back each morning for a quick puzzle.</p>
+    <ol class="steps">
+      <li><b class="n">1</b><span><strong>Resource lists</strong> for board prep and cyber, each with a short link</span></li>
+      <li><b class="n">2</b><span><strong>Daily puzzles</strong> that reset every morning</span></li>
+      <li><b class="n">3</b><span><strong>Hot Seat</strong> to practice board questions against the clock (coming soon)</span></li>
+    </ol>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#links">Get the resources</a>
+      <a class="btn btn-outline" href="/play/bridge/">Play today's puzzle</a>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section id="links">
+    <div class="section-head"><div><h2>Resources I share</h2><p class="muted">Each list has a short link and a QR code, so it's easy to text, print or hand out.</p></div></div>
+    <div class="grid">
+      <div class="card share-card">
+        <div class="body">
+          <h3>Board prep</h3>
+          <p class="muted">Study topics with links to the official publications, plus a board-day checklist.</p>
+          <span class="shortlink" data-shortlink="/board">/board</span>
+          <a href="/board/">Open the list</a>
+        </div>
+        <img class="qr" src="/assets/qr-board.svg" alt="QR code for the board prep list" onerror="this.remove()">
+      </div>
+      <div class="card share-card">
+        <div class="body">
+          <h3>Getting into cyber</h3>
+          <p class="muted">Where to start, by level: TryHackMe, OverTheWire, picoCTF, Hack The Box and a certification roadmap.</p>
+          <span class="shortlink" data-shortlink="/cyber">/cyber</span>
+          <a href="/cyber/">Open the list</a>
+        </div>
+        <img class="qr" src="/assets/qr-cyber.svg" alt="QR code for the cyber list" onerror="this.remove()">
+      </div>
+    </div>
+  </section>
+  <section id="play">
+    <div class="section-head"><h2>Daily puzzles</h2><span class="muted">New every morning</span></div>
+    <div class="grid">
+      <div class="card dark">
+        <div class="tile-row" aria-hidden="true"><span>SUN</span><span class="gap">?</span><span>HOUSE</span></div>
+        <h3>Bridge</h3>
+        <p class="muted">Find the one word that links both sides. Five bridges a day.</p>
+        <a class="btn btn-primary push" style="background: var(--coral); color: var(--navy); align-self: flex-start" href="/play/bridge/">Play Bridge</a>
+      </div>
+      <div class="card">
+        <h3>Decoded</h3>
+        <p class="muted">A famous quote, scrambled with a secret letter swap. Crack the code.</p>
+        <span class="soon push">Coming soon</span>
+      </div>
+      <div class="card">
+        <h3>Hot Seat</h3>
+        <p class="muted">Board study: five questions, 30 seconds each, with the source for every answer.</p>
+        <span class="soon push">Coming soon</span>
+      </div>
+    </div>
+  </section>
+  <section class="callout">
+    <div><h2 style="font-size: 24px">Know a resource I should add?</h2><p class="muted">Send it my way.</p></div>
+    <a class="btn btn-dark" href="/about/">Suggest a link</a>
+  </section>
+</main>
+<script>
+  // Show the real domain in short links, whatever domain the site is served from.
+  document.querySelectorAll('[data-shortlink]').forEach(function (el) {
+    el.textContent = location.host + el.getAttribute('data-shortlink');
+  });
+</script>
+
+<footer class="site-footer">
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/">Suggest a link</a></div>
+</footer>
+</body>
+</html>

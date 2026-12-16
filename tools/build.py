@@ -1,0 +1,272 @@
+import os, sys
+ROOT = sys.argv[1]
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">'
+def page(path, title, desc, body, current=None, extra_head=''):
+    nav = [('/board/','Board prep'),('/cyber/','Cyber'),('/#play','Daily puzzles'),('/about/','About')]
+    navhtml = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h==current else '') + f'>{t}</a>' for h,t in nav)
+    html = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="/assets/ssg-seal-badge.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+{FONTS}
+<link rel="stylesheet" href="/assets/style.css">
+{extra_head}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/ssg-seal-plain.svg" alt="" width="40" height="40">SSG Seal</a>
+    <nav class="site-nav" aria-label="Main">{navhtml}</nav>
+  </div>
+</header>
+{body}
+<footer class="site-footer">
+  <div class="wrap"><span>Run by Shelby. A personal site, not affiliated with or endorsed by the U.S. Army.</span><a href="/about/">Suggest a link</a></div>
+</footer>
+</body>
+</html>
+'''
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w').write(html)
+
+# ---------- Home ----------
+page('index.html', 'SSG Seal | Board prep, cyber training and daily puzzles',
+ 'Board prep and cyber training resource lists, plus a quick daily puzzle. Run by Shelby.', '''
+<section class="wrap hero">
+  <figure>
+    <img src="/assets/ssg-seal-badge.svg" alt="SSG Seal, the site mascot: a proud seal in profile wearing a beret with staff sergeant rank" width="300" height="300">
+    <figcaption>SSG Seal, site mascot</figcaption>
+  </figure>
+  <div class="hero-copy">
+    <p class="eyebrow">SSG Seal reporting</p>
+    <h1>Board prep, cyber training and a daily puzzle, all in one place.</h1>
+    <p class="lede">This is Shelby's site. If you asked for help studying or getting into cyber, the list you need is below. Save the link, share it, and come back each morning for a quick puzzle.</p>
+    <ol class="steps">
+      <li><b class="n">1</b><span><strong>Resource lists</strong> for board prep and cyber, each with a short link</span></li>
+      <li><b class="n">2</b><span><strong>Daily puzzles</strong> that reset every morning</span></li>
+      <li><b class="n">3</b><span><strong>Hot Seat</strong> to practice board questions against the clock (coming soon)</span></li>
+    </ol>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#links">Get the resources</a>
+      <a class="btn btn-outline" href="/play/bridge/">Play today's puzzle</a>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section id="links">
+    <div class="section-head"><div><h2>Resources I share</h2><p class="muted">Each list has a short link and a QR code, so it's easy to text, print or hand out.</p></div></div>
+    <div class="grid">
+      <div class="card share-card">
+        <div class="body">
+          <h3>Board prep</h3>
+          <p class="muted">Study topics with links to the official publications, plus a board-day checklist.</p>
+          <span class="shortlink" data-shortlink="/board">/board</span>
+          <a href="/board/">Open the list</a>
+        </div>
+        <img class="qr" src="/assets/qr-board.svg" alt="QR code for the board prep list" onerror="this.remove()">
+      </div>
+      <div class="card share-card">
+        <div class="body">
+          <h3>Getting into cyber</h3>
+          <p class="muted">Where to start, by level: TryHackMe, OverTheWire, picoCTF, Hack The Box and a certification roadmap.</p>
+          <span class="shortlink" data-shortlink="/cyber">/cyber</span>
+          <a href="/cyber/">Open the list</a>
+        </div>
+        <img class="qr" src="/assets/qr-cyber.svg" alt="QR code for the cyber list" onerror="this.remove()">
+      </div>
+    </div>
+  </section>
+  <section id="play">
+    <div class="section-head"><h2>Daily puzzles</h2><span class="muted">New every morning</span></div>
+    <div class="grid">
+      <div class="card dark">
+        <div class="tile-row" aria-hidden="true"><span>SUN</span><span class="gap">?</span><span>HOUSE</span></div>
+        <h3>Bridge</h3>
+        <p class="muted">Find the one word that links both sides. Five bridges a day.</p>
+        <a class="btn btn-primary push" style="background: var(--coral); color: var(--navy); align-self: flex-start" href="/play/bridge/">Play Bridge</a>
+      </div>
+      <div class="card">
+        <h3>Decoded</h3>
+        <p class="muted">A famous quote, scrambled with a secret letter swap. Crack the code.</p>
+        <span class="soon push">Coming soon</span>
+      </div>
+      <div class="card">
+        <h3>Hot Seat</h3>
+        <p class="muted">Board study: five questions, 30 seconds each, with the source for every answer.</p>
+        <span class="soon push">Coming soon</span>
+      </div>
+    </div>
+  </section>
+  <section class="callout">
+    <div><h2 style="font-size: 24px">Know a resource I should add?</h2><p class="muted">Send it my way.</p></div>
+    <a class="btn btn-dark" href="/about/">Suggest a link</a>
+  </section>
+</main>
+<script>
+  // Show the real domain in short links, whatever domain the site is served from.
+  document.querySelectorAll('[data-shortlink]').forEach(function (el) {
+    el.textContent = location.host + el.getAttribute('data-shortlink');
+  });
+</script>
+''')
+
+# ---------- Board ----------
+page('board/index.html', 'Board prep | SSG Seal',
+ 'Board study topics linked to the official Army publications, plus a board-day checklist.', '''
+<main class="wrap" style="gap: 40px">
+  <div class="page-head">
+    <div style="max-width: 620px">
+      <p class="eyebrow">Resource list</p>
+      <h1>Board prep</h1>
+      <p class="muted">Study by topic. Each topic names the publication boards usually draw from. Publications get updated, so always study the current version on the <a href="https://armypubs.army.mil/">Army Publishing Directorate</a> site.</p>
+    </div>
+    <div class="qr-block no-print"><img src="/assets/qr-board.svg" alt="QR code for this page" onerror="this.parentNode.remove()"><div>Scan to share</div></div>
+  </div>
+  <section class="level">
+    <h2>Study topics</h2>
+    <ul class="res-list">
+      <li><strong>Army leadership</strong> <span class="tag">ADP 6-22</span><p>Leadership attributes and competencies, the Army Profession, and the Army Values.</p></li>
+      <li><strong>Counseling</strong> <span class="tag">ATP 6-22.1</span><p>Types of counseling, the counseling process, and the DA Form 4856.</p></li>
+      <li><strong>Training</strong> <span class="tag">ADP 7-0 · FM 7-0</span><p>How the Army trains, the training management cycle, and training meetings.</p></li>
+      <li><strong>Holistic Health and Fitness (H2F)</strong> <span class="tag">FM 7-22</span><p>The five readiness domains and the Army Combat Fitness Test.</p></li>
+      <li><strong>Drill and ceremonies</strong> <span class="tag">TC 3-21.5</span><p>Commands, positions, and formations.</p></li>
+      <li><strong>Wear and appearance</strong> <span class="tag">AR 670-1 · DA PAM 670-1</span><p>Uniform standards and grooming.</p></li>
+      <li><strong>Army command policy</strong> <span class="tag">AR 600-20</span><p>Chain of command, NCO support channel, SHARP and EO.</p></li>
+      <li><strong>Promotions</strong> <span class="tag">AR 600-8-19</span><p>How enlisted promotions and boards work.</p></li>
+      <li><strong>The Army and operations</strong> <span class="tag">ADP 1 · FM 3-0</span><p>The Army's mission, history and how it fights.</p></li>
+    </ul>
+    <p class="note" style="margin-top: 12px">Your unit's board may focus on different topics. Ask your sponsor or first-line leader for the current board packet.</p>
+  </section>
+  <section class="level">
+    <h2>Board-day checklist</h2>
+    <div class="card">
+      <ul class="checklist">
+        <li>Uniform inspected the night before, measurements checked against DA PAM 670-1</li>
+        <li>Fresh haircut or grooming within standard</li>
+        <li>Practice reporting in and out of the board out loud</li>
+        <li>Know your chain of command and NCO support channel by name</li>
+        <li>Review your own records (ERB/SRB) so you can answer questions about them</li>
+        <li>Arrive early, hydrated, and with a copy of any required documents</li>
+      </ul>
+    </div>
+  </section>
+  <section class="level no-print">
+    <h2>Practice</h2>
+    <div class="card"><p><strong>Hot Seat</strong>, a timed board-question game, is coming soon. Until then, try today's <a href="/play/bridge/">Bridge puzzle</a>.</p></div>
+  </section>
+  <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
+</main>
+''', current='/board/')
+
+# ---------- Cyber ----------
+page('cyber/index.html', 'Getting into cyber | SSG Seal',
+ 'Where to start in cyber, sorted by level: TryHackMe, OverTheWire, picoCTF, Hack The Box and certification paths.', '''
+<main class="wrap" style="gap: 40px">
+  <div class="page-head">
+    <div style="max-width: 620px">
+      <p class="eyebrow">Resource list</p>
+      <h1>Getting into cyber</h1>
+      <p class="muted">Start at the top and work down. Everything in the first section is free.</p>
+    </div>
+    <div class="qr-block no-print"><img src="/assets/qr-cyber.svg" alt="QR code for this page" onerror="this.parentNode.remove()"><div>Scan to share</div></div>
+  </div>
+  <section class="level">
+    <h2>1. Start here (free)</h2>
+    <ul class="res-list">
+      <li><a href="https://tryhackme.com/">TryHackMe</a> <span class="tag">Beginner</span><p>Guided labs in your browser. Start with the free beginner learning paths.</p></li>
+      <li><a href="https://overthewire.org/wargames/bandit/">OverTheWire: Bandit</a> <span class="tag">Beginner</span><p>Learn the Linux command line by solving levels over SSH.</p></li>
+      <li><a href="https://picoctf.org/">picoCTF</a> <span class="tag">Beginner</span><p>Capture-the-flag puzzles from Carnegie Mellon, with a practice gym open year-round.</p></li>
+      <li><a href="https://www.professormesser.com/">Professor Messer</a> <span class="tag">Beginner</span><p>Free video courses for CompTIA A+, Network+ and Security+.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>2. Hands-on labs</h2>
+    <ul class="res-list">
+      <li><a href="https://academy.hackthebox.com/">Hack The Box Academy</a> <span class="tag">Intermediate</span><p>Structured modules from fundamentals to advanced offensive and defensive topics.</p></li>
+      <li><a href="https://www.hackthebox.com/">Hack The Box labs</a> <span class="tag">Intermediate</span><p>Realistic machines to break into once you have the basics.</p></li>
+      <li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a> <span class="tag">Intermediate</span><p>Free, in-depth web hacking labs.</p></li>
+      <li><a href="https://cyberdefenders.org/">CyberDefenders</a> <span class="tag">Blue team</span><p>Defensive labs: forensics, log analysis and threat hunting.</p></li>
+    </ul>
+  </section>
+  <section class="level">
+    <h2>3. Certifications</h2>
+    <ul class="res-list">
+      <li><a href="https://pauljerimy.com/security-certification-roadmap/">Security certification roadmap</a> <span class="tag">Planning</span><p>A visual map of cyber certifications by area and level.</p></li>
+      <li><a href="https://www.armyignited.army.mil/">ArmyIgnitED</a> <span class="tag">Funding</span><p>Where Soldiers apply for Credentialing Assistance to help pay for certifications.</p></li>
+    </ul>
+    <p class="note" style="margin-top: 12px">Not sure where to start? Ask me. I'm happy to point you in the right direction.</p>
+  </section>
+  <p class="note no-print"><button class="btn btn-outline" onclick="window.print()">Print this list</button></p>
+</main>
+''', current='/cyber/')
+
+# ---------- About ----------
+page('about/index.html', 'About | SSG Seal', 'About this site and how to suggest a resource.', '''
+<main class="wrap" style="gap: 32px; max-width: 760px; padding-top: 24px">
+  <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
+    <img src="/assets/ssg-seal-badge.svg" alt="SSG Seal badge" width="140" height="140">
+    <div style="flex: 1 1 300px"><p class="eyebrow">About</p><h1 style="font-size: 40px">Why this site exists</h1></div>
+  </div>
+  <p style="font-size: 18px">I'm Shelby. Soldiers often ask me where to start studying for a board or how to break into cyber. This site keeps the answers in one place, with short links I can hand out. The daily puzzles are just for fun.</p>
+  <div class="card">
+    <h2 style="font-size: 22px">Suggest a resource</h2>
+    <p class="muted">Know a great free course, lab or study guide? Tell me in person or reach out through your chain, and I'll add it.</p>
+  </div>
+  <p class="note">This is a personal site. It is not an official U.S. Army website, and it doesn't collect any personal information. Puzzle streaks are saved only on your own device.</p>
+</main>
+''', current='/about/')
+
+# ---------- Bridge ----------
+page('play/bridge/index.html', 'Bridge | Daily word puzzle | SSG Seal',
+ 'Find the one word that links two others. Five new bridges every day.', '''
+<main class="bridge-wrap">
+  <div class="bridge-top">
+    <h1>Bridge</h1>
+    <p id="bridge-date" class="bridge-date"></p>
+  </div>
+  <div id="dots" class="dots" aria-hidden="true"></div>
+  <p id="progress" class="sr-only" aria-live="polite"></p>
+  <section id="playing">
+    <p class="bridge-help">Bridge <span id="num">1</span> of 5. Find the word that fits both.</p>
+    <div class="bridge-board">
+      <span class="word" id="left"></span>
+      <span class="slot" id="slot" aria-label="Hidden word"></span>
+      <span class="word" id="right"></span>
+    </div>
+    <p id="msg" class="bridge-msg" aria-live="polite"></p>
+    <form id="guess-form" class="bridge-form" autocomplete="off">
+      <label for="guess">Your answer (<span id="len"></span> letters)</label>
+      <input id="guess" name="guess" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="12">
+      <div class="bridge-buttons">
+        <button type="button" id="hint" class="btn btn-outline-light">Hint</button>
+        <button type="submit" class="btn btn-coral">Check</button>
+      </div>
+    </form>
+  </section>
+  <section id="finished" hidden>
+    <h2>All five bridges built</h2>
+    <p id="summary"></p>
+    <button id="share" class="btn btn-coral">Share result</button>
+  </section>
+  <section class="solved">
+    <p class="bridge-label">Solved today</p>
+    <ol id="solved-list"></ol>
+  </section>
+  <details class="how">
+    <summary>How to play</summary>
+    <p>Each bridge has a word on each side. Find the one word that makes a new word or phrase with both: SUN + LIGHT and LIGHT + HOUSE make sunlight and lighthouse. A hint reveals one letter. Everyone gets the same five bridges each day.</p>
+  </details>
+</main>
+<script src="/play/bridge/bridges.js"></script>
+<script src="/play/bridge/bridge.js"></script>
+''', current='/#play', extra_head='<link rel="stylesheet" href="/play/bridge/bridge.css">')
+print('built')
